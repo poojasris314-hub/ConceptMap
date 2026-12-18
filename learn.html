@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learn Concept - ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="learn-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= LEARNING CONTAINER ================= -->
+
+    <main class="learn-container">
+
+        <!-- HEADER -->
+
+        <div class="learn-header">
+
+            <button class="back-btn" onclick="backToDetails()">
+                ← Back
+            </button>
+
+            <div>
+                <div class="learn-subject" id="subjectName">
+                    Python
+                </div>
+
+                <h1 id="conceptName">
+                    Variables
+                </h1>
+
+                <p id="conceptIntro">
+                    Learn this concept step by step.
+                </p>
+            </div>
+
+            <div class="progress-wrapper">
+
+                <div class="progress-circle" id="progressCircle">
+                    <span id="progressPercent">0%</span>
+                </div>
+
+                <span>Progress</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= LESSON 1 ================= -->
+
+        <section class="lesson-card">
+
+            <div class="lesson-number">
+                01
+            </div>
+
+            <div class="lesson-content">
+
+                <span class="lesson-tag">
+                    CONCEPT
+                </span>
+
+                <h2>
+                    What is it?
+                </h2>
+
+                <p id="whatIsIt">
+                    Loading...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LESSON 2 ================= -->
+
+        <section class="lesson-card">
+
+            <div class="lesson-number">
+                02
+            </div>
+
+            <div class="lesson-content">
+
+                <span class="lesson-tag">
+                    KEY POINTS
+                </span>
+
+                <h2>
+                    Key Points
+                </h2>
+
+                <ul id="keyPoints" class="learn-points">
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LESSON 3 ================= -->
+
+        <section class="lesson-card">
+
+            <div class="lesson-number">
+                03
+            </div>
+
+            <div class="lesson-content">
+
+                <span class="lesson-tag">
+                    EXAMPLE
+                </span>
+
+                <h2>
+                    Simple Example
+                </h2>
+
+                <div class="code-box">
+                    <pre id="exampleCode"></pre>
+                </div>
+
+                <p id="exampleExplanation">
+                    Loading...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <!-- ================= LESSON 4 ================= -->
+
+<section class="lesson-card">
+
+    <div class="lesson-number">
+        04
+    </div>
+
+    <div class="lesson-content">
+
+        <span class="lesson-tag">
+            PRACTICE
+        </span>
+
+        <h2>Quick Practice</h2>
+
+        <p id="practiceQuestion">
+            Loading...
+        </p>
+
+        <button
+            class="practice-btn"
+            onclick="showAnswer()"
+            id="answerButton">
+            Show Answer
+        </button>
+
+        <div
+            class="practice-answer"
+            id="practiceAnswer"
+            style="display:none;">
+        </div>
+
+        <!-- TAKE TEST BUTTON -->
+
+        <div class="take-test-section">
+
+            <h3>Ready to Test Your Knowledge?</h3>
+
+            <p>
+                Answer 10 questions and check your understanding.
+            </p>
+
+            <button
+                type="button"
+                class="practice-btn"
+                onclick="startTest()">
+                Take Test →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- ================= COMPLETE SECTION ================= -->
+
+        <section class="complete-section">
+
+            <div>
+
+                <span class="lesson-tag">
+                    FINISH CONCEPT
+                </span>
+
+                <h2>
+                    Ready to move forward?
+                </h2>
+
+                <p>
+                    Mark this concept as completed and continue
+                    your learning journey.
+                </p>
+
+            </div>
+
+            <button
+                class="complete-btn"
+                id="completeButton"
+                onclick="markCompleted()">
+
+                ✓ Mark as Completed
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="script.js"></script>
+
+
+    <script>
+
+        /* =====================================
+           GET SUBJECT AND CONCEPT FROM URL
+        ===================================== */
+
+        const params = new URLSearchParams(window.location.search);
+
+        const subject =
+            params.get("subject") || "Python";
+
+        const concept =
+            params.get("concept") || "Variables";
+
+
+        /* =====================================
+           LEARNING DATA - ALL 40 CONCEPTS
+        ===================================== */
+
+        const learningData = {
+
+            /* ================= PYTHON ================= */
+
+            "Python": {
+
+                "Variables": {
+                    what:
+                        "Variables are names used to store values in a Python program.",
+
+                    points: [
+                        "Variables store data values.",
+                        "Python does not require declaring the data type.",
+                        "A variable can store numbers, strings, lists and more.",
+                        "The value of a variable can be changed."
+                    ],
+
+                    example:
+`name = "Pooja"
+age = 20
+
+print(name)
+print(age)`,
+
+                    explanation:
+                        "Here, name stores a string and age stores a number.",
+
+                    question:
+                        "What value will be printed for age?",
+
+                    answer:
+                        "The value 20 will be printed."
+                },
+
+
+                "Functions": {
+                    what:
+                        "A function is a reusable block of code that performs a specific task.",
+
+                    points: [
+                        "Functions are created using the def keyword.",
+                        "Functions can accept parameters.",
+                        "Functions can return values.",
+                        "Functions help avoid repeating code."
+                    ],
+
+                    example:
+`def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)`,
+
+                    explanation:
+                        "The add function receives two values and returns their sum.",
+
+                    question:
+                        "What is the output of add(10, 20)?",
+
+                    answer:
+                        "The output is 30."
+                },
+
+
+                "OOP": {
+                    what:
+                        "Object-Oriented Programming is a programming approach based on classes and objects.",
+
+                    points: [
+                        "Class is a blueprint for objects.",
+                        "Object is an instance of a class.",
+                        "OOP supports encapsulation.",
+                        "OOP supports inheritance and polymorphism."
+                    ],
+
+                    example:
+`class Student:
+    def show(self):
+        print("Hello Student")
+
+s = Student()
+s.show()`,
+
+                    explanation:
+                        "Student is a class and s is an object created from that class.",
+
+                    question:
+                        "What is an object?",
+
+                    answer:
+                        "An object is an instance of a class."
+                },
+
+
+                "Recursion": {
+                    what:
+                        "Recursion is a technique where a function calls itself to solve a problem.",
+
+                    points: [
+                        "A recursive function calls itself.",
+                        "It must have a base condition.",
+                        "The base condition stops recursion.",
+                        "Recursion is useful for problems like factorial and tree traversal."
+                    ],
+
+                    example:
+`def factorial(n):
+    if n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))`,
+
+                    explanation:
+                        "The function repeatedly calls itself until n becomes 1.",
+
+                    question:
+                        "What is factorial of 5?",
+
+                    answer:
+                        "5 × 4 × 3 × 2 × 1 = 120."
+                }
+            },
+
+
+            /* ================= C++ ================= */
+
+            "C++": {
+
+                "Basics": {
+                    what:
+                        "C++ is a general-purpose programming language that supports procedural and object-oriented programming.",
+
+                    points: [
+                        "C++ programs use main() as the starting point.",
+                        "Variables store values.",
+                        "Statements normally end with a semicolon.",
+                        "C++ supports functions and classes."
+                    ],
+
+                    example:
+`#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello";
+    return 0;
+}`,
+
+                    explanation:
+                        "The main function is the starting point of the C++ program.",
+
+                    question:
+                        "Which function is the starting point of a C++ program?",
+
+                    answer:
+                        "The main() function."
+                },
+
+
+                "Arrays": {
+                    what:
+                        "An array stores multiple values of the same data type in a single structure.",
+
+                    points: [
+                        "Array elements are stored in sequence.",
+                        "Array indexing starts from 0.",
+                        "The size is normally fixed.",
+                        "Arrays can store multiple values."
+                    ],
+
+                    example:
+`int marks[3] = {80, 90, 70};
+
+cout << marks[0];`,
+
+                    explanation:
+                        "marks[0] accesses the first element of the array.",
+
+                    question:
+                        "What is the index of the first array element?",
+
+                    answer:
+                        "The first element has index 0."
+                },
+
+
+                "Pointers": {
+                    what:
+                        "A pointer is a variable that stores the memory address of another variable.",
+
+                    points: [
+                        "Pointers store addresses.",
+                        "& gives the address of a variable.",
+                        "* is used to access the value at an address.",
+                        "Pointers are useful for memory-related operations."
+                    ],
+
+                    example:
+`int x = 10;
+int *p = &x;
+
+cout << *p;`,
+
+                    explanation:
+                        "p stores the address of x and *p accesses the value stored at that address.",
+
+                    question:
+                        "What value will *p produce?",
+
+                    answer:
+                        "It produces 10."
+                },
+
+
+                "OOP": {
+                    what:
+                        "OOP in C++ organizes programs using classes and objects.",
+
+                    points: [
+                        "Classes define properties and functions.",
+                        "Objects are instances of classes.",
+                        "Inheritance allows code reuse.",
+                        "Polymorphism allows different behaviors."
+                    ],
+
+                    example:
+`class Student {
+public:
+    void show() {
+        cout << "Student";
+    }
+};
+
+Student s;
+s.show();`,
+
+                    explanation:
+                        "Student is a class and s is its object.",
+
+                    question:
+                        "What is a class?",
+
+                    answer:
+                        "A class is a blueprint used to create objects."
+                }
+            },
+
+
+            /* ================= JAVA ================= */
+
+            "Java": {
+
+                "Basics": {
+                    what:
+                        "Java is a high-level, object-oriented programming language designed to be platform independent.",
+
+                    points: [
+                        "Java programs are compiled into bytecode.",
+                        "The JVM executes Java bytecode.",
+                        "Java supports object-oriented programming.",
+                        "Java uses classes and objects."
+                    ],
+
+                    example:
+`class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello");
+    }
+}`,
+
+                    explanation:
+                        "The main() method is the starting point of a Java application.",
+
+                    question:
+                        "What executes Java bytecode?",
+
+                    answer:
+                        "The Java Virtual Machine (JVM)."
+                },
+
+
+                "Classes": {
+                    what:
+                        "A class in Java is a blueprint used to create objects.",
+
+                    points: [
+                        "A class can contain variables.",
+                        "A class can contain methods.",
+                        "Objects are created from classes.",
+                        "Classes support encapsulation."
+                    ],
+
+                    example:
+`class Student {
+    String name;
+
+    void show() {
+        System.out.println(name);
+    }
+}`,
+
+                    explanation:
+                        "Student is a class containing a variable and a method.",
+
+                    question:
+                        "What is an object created from?",
+
+                    answer:
+                        "An object is created from a class."
+                },
+
+
+                "Inheritance": {
+                    what:
+                        "Inheritance allows one class to acquire properties and methods of another class.",
+
+                    points: [
+                        "It supports code reuse.",
+                        "The existing class is called parent or superclass.",
+                        "The new class is called child or subclass.",
+                        "Java supports several forms of inheritance through classes and interfaces."
+                    ],
+
+                    example:
+`class Animal {
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+}`,
+
+                    explanation:
+                        "Dog inherits the eat() method from Animal.",
+
+                    question:
+                        "Which keyword is used for class inheritance in Java?",
+
+                    answer:
+                        "The extends keyword."
+                },
+
+
+                "Collections": {
+                    what:
+                        "Java Collections provide classes and interfaces for storing and manipulating groups of objects.",
+
+                    points: [
+                        "List stores ordered elements.",
+                        "Set stores unique elements.",
+                        "Map stores key-value pairs.",
+                        "Collections provide useful methods for data handling."
+                    ],
+
+                    example:
+`ArrayList<String> names =
+    new ArrayList<>();
+
+names.add("A");
+names.add("B");
+
+System.out.println(names);`,
+
+                    explanation:
+                        "ArrayList stores elements in an ordered collection.",
+
+                    question:
+                        "Which collection stores key-value pairs?",
+
+                    answer:
+                        "Map."
+                }
+            },
+
+
+            /* ================= DBMS ================= */
+
+            "DBMS": {
+
+                "ER Model": {
+                    what:
+                        "The Entity-Relationship model represents entities, attributes and relationships in a database.",
+
+                    points: [
+                        "Entity represents a real-world object.",
+                        "Attribute describes an entity.",
+                        "Relationship connects entities.",
+                        "ER diagrams visually represent database structure."
+                    ],
+
+                    example:
+`Student
+   |
+   | enrolls
+   |
+Course`,
+
+                    explanation:
+                        "Student and Course are entities connected through a relationship.",
+
+                    question:
+                        "What does an entity represent?",
+
+                    answer:
+                        "An entity represents a real-world object or concept."
+                },
+
+
+                "SQL": {
+                    what:
+                        "SQL is used to create, retrieve, update and manage data in relational databases.",
+
+                    points: [
+                        "SELECT retrieves data.",
+                        "INSERT adds data.",
+                        "UPDATE modifies data.",
+                        "DELETE removes data."
+                    ],
+
+                    example:
+`SELECT name
+FROM Student
+WHERE age > 18;`,
+
+                    explanation:
+                        "This query retrieves names of students whose age is greater than 18.",
+
+                    question:
+                        "Which SQL command is used to retrieve data?",
+
+                    answer:
+                        "SELECT."
+                },
+
+
+                "Normalization": {
+                    what:
+                        "Normalization organizes database tables to reduce redundancy and improve data consistency.",
+
+                    points: [
+                        "It reduces duplicate data.",
+                        "It improves data organization.",
+                        "1NF requires atomic values.",
+                        "2NF and 3NF further reduce dependency problems."
+                    ],
+
+                    example:
+`Student
+----------------
+ID
+Name
+Course`,
+
+                    explanation:
+                        "Normalization can split related data into separate tables to reduce unnecessary repetition.",
+
+                    question:
+                        "What is the main purpose of normalization?",
+
+                    answer:
+                        "To reduce redundancy and improve data consistency."
+                },
+
+
+                "Transactions": {
+                    what:
+                        "A transaction is a logical unit of database operations that should be completed reliably.",
+
+                    points: [
+                        "Transactions follow ACID properties.",
+                        "COMMIT permanently saves changes.",
+                        "ROLLBACK cancels changes.",
+                        "Transactions help maintain database consistency."
+                    ],
+
+                    example:
+`BEGIN;
+
+UPDATE Account
+SET balance = balance - 100
+WHERE id = 1;
+
+COMMIT;`,
+
+                    explanation:
+                        "The transaction updates the account and commits the change.",
+
+                    question:
+                        "Which command permanently saves a transaction?",
+
+                    answer:
+                        "COMMIT."
+                }
+            },
+
+
+            /* ================= WEB TECHNOLOGY ================= */
+
+            "Web Technology": {
+
+                "HTML": {
+                    what:
+                        "HTML is used to create the structure and content of web pages.",
+
+                    points: [
+                        "HTML uses elements and tags.",
+                        "Headings use h1 to h6.",
+                        "Paragraphs use p.",
+                        "Links use the a element."
+                    ],
+
+                    example:
+`<h1>Welcome</h1>
+<p>This is my webpage.</p>`,
+
+                    explanation:
+                        "The h1 creates a heading and p creates a paragraph.",
+
+                    question:
+                        "What is HTML mainly used for?",
+
+                    answer:
+                        "HTML is mainly used to structure web page content."
+                },
+
+
+                "CSS": {
+                    what:
+                        "CSS is used to style and design HTML elements.",
+
+                    points: [
+                        "CSS controls colors.",
+                        "CSS controls spacing.",
+                        "CSS controls fonts.",
+                        "CSS can create responsive layouts."
+                    ],
+
+                    example:
+`h1 {
+    color: blue;
+    font-size: 30px;
+}`,
+
+                    explanation:
+                        "The CSS changes the color and size of the heading.",
+
+                    question:
+                        "What is CSS used for?",
+
+                    answer:
+                        "CSS is used to style web pages."
+                },
+
+
+                "JavaScript": {
+                    what:
+                        "JavaScript is a programming language used to add behavior and interactivity to web pages.",
+
+                    points: [
+                        "JavaScript can handle events.",
+                        "It can modify HTML elements.",
+                        "It can validate forms.",
+                        "It can communicate with web services."
+                    ],
+
+                    example:
+`function showMessage() {
+    alert("Hello!");
+}`,
+
+                    explanation:
+                        "The function displays a message when it is called.",
+
+                    question:
+                        "What is JavaScript mainly used for on web pages?",
+
+                    answer:
+                        "It is used to add behavior and interactivity."
+                },
+
+
+                "DOM": {
+                    what:
+                        "The Document Object Model represents an HTML document as a tree of objects.",
+
+                    points: [
+                        "HTML elements become DOM nodes.",
+                        "JavaScript can access DOM elements.",
+                        "JavaScript can modify content.",
+                        "JavaScript can change styles and attributes."
+                    ],
+
+                    example:
+`document.getElementById("title")
+    .textContent = "Hello";`,
+
+                    explanation:
+                        "JavaScript finds the element with id title and changes its text.",
+
+                    question:
+                        "What does DOM stand for?",
+
+                    answer:
+                        "Document Object Model."
+                }
+            },
+
+
+            /* ================= COMPUTER NETWORKS ================= */
+
+            "Computer Networks": {
+
+                "OSI Model": {
+                    what:
+                        "The OSI model is a seven-layer conceptual model used to understand network communication.",
+
+                    points: [
+                        "It has seven layers.",
+                        "Physical is the lowest layer.",
+                        "Application is the highest layer.",
+                        "Each layer performs specific functions."
+                    ],
+
+                    example:
+`Application
+Presentation
+Session
+Transport
+Network
+Data Link
+Physical`,
+
+                    explanation:
+                        "The seven layers work together to describe how network communication occurs.",
+
+                    question:
+                        "How many layers are in the OSI model?",
+
+                    answer:
+                        "Seven layers."
+                },
+
+
+                "TCP/IP": {
+                    what:
+                        "TCP/IP is a networking protocol suite used for communication across the Internet.",
+
+                    points: [
+                        "TCP provides reliable delivery.",
+                        "IP handles addressing and routing.",
+                        "TCP/IP is widely used on the Internet.",
+                        "It uses a layered architecture."
+                    ],
+
+                    example:
+`Computer
+   ↓
+TCP
+   ↓
+IP
+   ↓
+Internet`,
+
+                    explanation:
+                        "TCP manages reliable transport while IP handles addressing and routing.",
+
+                    question:
+                        "What does IP mainly handle?",
+
+                    answer:
+                        "IP mainly handles addressing and routing."
+                },
+
+
+                "IP Addressing": {
+                    what:
+                        "An IP address identifies a device or network interface in an IP network.",
+
+                    points: [
+                        "IPv4 uses 32-bit addresses.",
+                        "IPv6 uses 128-bit addresses.",
+                        "IP addresses help identify network interfaces.",
+                        "Addresses are used for communication and routing."
+                    ],
+
+                    example:
+`192.168.1.10`,
+
+                    explanation:
+                        "192.168.1.10 is an example of an IPv4 address.",
+
+                    question:
+                        "How many bits are in an IPv4 address?",
+
+                    answer:
+                        "32 bits."
+                },
+
+
+                "Routing": {
+                    what:
+                        "Routing is the process of selecting paths for packets to travel between networks.",
+
+                    points: [
+                        "Routers forward packets.",
+                        "Routing tables contain path information.",
+                        "Routing can be static or dynamic.",
+                        "Protocols can help routers select paths."
+                    ],
+
+                    example:
+`Source
+  ↓
+Router A
+  ↓
+Router B
+  ↓
+Destination`,
+
+                    explanation:
+                        "Routers forward packets toward their destination using routing information.",
+
+                    question:
+                        "Which device normally forwards packets between networks?",
+
+                    answer:
+                        "A router."
+                }
+            },
+
+
+            /* ================= OPERATING SYSTEMS ================= */
+
+            "Operating Systems": {
+
+                "Process": {
+                    what:
+                        "A process is a program that is currently being executed.",
+
+                    points: [
+                        "A process has its own execution state.",
+                        "Processes use system resources.",
+                        "The OS manages processes.",
+                        "A process can contain one or more threads."
+                    ],
+
+                    example:
+`Program
+   ↓
+Process
+   ↓
+Execution`,
+
+                    explanation:
+                        "When a program starts running, the operating system creates a process.",
+
+                    question:
+                        "What is a process?",
+
+                    answer:
+                        "A process is a program in execution."
+                },
+
+
+                "Threads": {
+                    what:
+                        "A thread is the smallest unit of CPU execution within a process.",
+
+                    points: [
+                        "A process can have multiple threads.",
+                        "Threads share many process resources.",
+                        "Threads can execute tasks concurrently.",
+                        "Multithreading can improve responsiveness."
+                    ],
+
+                    example:
+`Process
+ ├── Thread 1
+ ├── Thread 2
+ └── Thread 3`,
+
+                    explanation:
+                        "Multiple threads can execute within the same process.",
+
+                    question:
+                        "What is a thread?",
+
+                    answer:
+                        "A thread is a unit of execution within a process."
+                },
+
+
+                "Scheduling": {
+                    what:
+                        "CPU scheduling decides which process or thread gets CPU time.",
+
+                    points: [
+                        "The OS uses scheduling algorithms.",
+                        "FCFS is one scheduling method.",
+                        "Round Robin uses time slices.",
+                        "Scheduling aims to use CPU efficiently."
+                    ],
+
+                    example:
+`P1 → P2 → P3 → P1`,
+
+                    explanation:
+                        "A scheduling algorithm determines the order in which processes receive CPU time.",
+
+                    question:
+                        "What does CPU scheduling decide?",
+
+                    answer:
+                        "It decides which process gets CPU time."
+                },
+
+
+                "Memory": {
+                    what:
+                        "Memory management is the operating system's process of managing main memory.",
+
+                    points: [
+                        "The OS allocates memory to processes.",
+                        "It tracks used and free memory.",
+                        "Virtual memory extends memory using storage.",
+                        "Memory protection prevents unwanted access."
+                    ],
+
+                    example:
+`RAM
+├── OS
+├── Process 1
+├── Process 2
+└── Free Space`,
+
+                    explanation:
+                        "The operating system manages how RAM is allocated to different programs.",
+
+                    question:
+                        "What does memory management do?",
+
+                    answer:
+                        "It manages allocation and use of memory."
+                }
+            },
+
+
+            /* ================= DATA STRUCTURES ================= */
+
+            "Data Structures": {
+
+                "Array": {
+                    what:
+                        "An array stores multiple elements of the same type in an indexed structure.",
+
+                    points: [
+                        "Elements are accessed using indexes.",
+                        "Indexing normally starts from 0.",
+                        "Arrays provide fast direct access.",
+                        "Traditional arrays have fixed size."
+                    ],
+
+                    example:
+`int arr[3] = {10, 20, 30};
+
+cout << arr[1];`,
+
+                    explanation:
+                        "arr[1] accesses the second element, which is 20.",
+
+                    question:
+                        "What is the index of the second element?",
+
+                    answer:
+                        "The index is 1."
+                },
+
+
+                "Stack": {
+                    what:
+                        "A stack is a linear data structure that follows the Last In, First Out principle.",
+
+                    points: [
+                        "Insertion is called push.",
+                        "Deletion is called pop.",
+                        "The top element is accessed first.",
+                        "Stack follows LIFO."
+                    ],
+
+                    example:
+`Push 10
+Push 20
+Push 30
+
+Pop → 30`,
+
+                    explanation:
+                        "The last inserted element, 30, is removed first.",
+
+                    question:
+                        "What principle does a stack follow?",
+
+                    answer:
+                        "LIFO - Last In, First Out."
+                },
+
+
+                "Queue": {
+                    what:
+                        "A queue is a linear data structure that follows the First In, First Out principle.",
+
+                    points: [
+                        "Insertion is called enqueue.",
+                        "Deletion is called dequeue.",
+                        "The first inserted element leaves first.",
+                        "Queue follows FIFO."
+                    ],
+
+                    example:
+`10 → 20 → 30
+
+Dequeue → 10`,
+
+                    explanation:
+                        "The first element inserted, 10, is removed first.",
+
+                    question:
+                        "What principle does a queue follow?",
+
+                    answer:
+                        "FIFO - First In, First Out."
+                },
+
+
+                "Tree": {
+                    what:
+                        "A tree is a hierarchical data structure consisting of nodes connected by edges.",
+
+                    points: [
+                        "The top node is called the root.",
+                        "Nodes can have children.",
+                        "Leaf nodes have no children.",
+                        "Trees represent hierarchical relationships."
+                    ],
+
+                    example:
+`        A
+       / \
+      B   C
+     / \
+    D   E`,
+
+                    explanation:
+                        "A is the root, B and C are children of A, and D and E are children of B.",
+
+                    question:
+                        "What is the top node of a tree called?",
+
+                    answer:
+                        "The root."
+                }
+            },
+
+
+            /* ================= ALGORITHMS ================= */
+
+            "Algorithms": {
+
+                "Searching": {
+                    what:
+                        "Searching is the process of finding a required element in a collection of data.",
+
+                    points: [
+                        "Linear search checks elements one by one.",
+                        "Binary search repeatedly divides a sorted search space.",
+                        "Binary search is faster for suitable sorted data.",
+                        "The choice of algorithm depends on the data."
+                    ],
+
+                    example:
+`Array: 10 20 30 40
+
+Search: 30
+
+Result: Found`,
+
+                    explanation:
+                        "A searching algorithm checks the collection to locate the required value.",
+
+                    question:
+                        "What condition is required for binary search?",
+
+                    answer:
+                        "The data must be sorted."
+                },
+
+
+                "Sorting": {
+                    what:
+                        "Sorting arranges data in a particular order, such as ascending or descending.",
+
+                    points: [
+                        "Bubble Sort repeatedly compares adjacent elements.",
+                        "Selection Sort selects elements for their positions.",
+                        "Insertion Sort builds a sorted portion.",
+                        "Efficient sorting algorithms can handle large datasets."
+                    ],
+
+                    example:
+`Before:
+30 10 20
+
+After:
+10 20 30`,
+
+                    explanation:
+                        "Sorting changes the order of elements into the required arrangement.",
+
+                    question:
+                        "What is sorting?",
+
+                    answer:
+                        "Sorting is arranging data in a specified order."
+                },
+
+
+                "Recursion": {
+                    what:
+                        "Recursion is an algorithmic technique in which a function solves a problem by calling itself on smaller input.",
+
+                    points: [
+                        "A recursive solution needs a base case.",
+                        "Each call should move toward the base case.",
+                        "Recursion is useful for divide-and-conquer problems.",
+                        "It is commonly used with trees."
+                    ],
+
+                    example:
+`factorial(5)
+    ↓
+5 × factorial(4)
+    ↓
+5 × 4 × factorial(3)`,
+
+                    explanation:
+                        "The problem is repeatedly reduced into smaller versions of itself.",
+
+                    question:
+                        "Why is a base case needed?",
+
+                    answer:
+                        "The base case stops the recursive calls."
+                },
+
+
+                "Dynamic Programming": {
+                    what:
+                        "Dynamic Programming solves problems by storing results of overlapping subproblems so they do not need to be recalculated.",
+
+                    points: [
+                        "It can reduce repeated calculations.",
+                        "Problems often have overlapping subproblems.",
+                        "Solutions can use memoization.",
+                        "Solutions can also use tabulation."
+                    ],
+
+                    example:
+`fib(5)
+
+Instead of calculating
+fib(3) repeatedly,
+store the result.`,
+
+                    explanation:
+                        "Previously calculated results are stored and reused.",
+
+                    question:
+                        "What is the main idea of dynamic programming?",
+
+                    answer:
+                        "Store and reuse results of repeated subproblems."
+                }
+            },
+
+
+            /* ================= MACHINE LEARNING ================= */
+
+            "Machine Learning": {
+
+                "Data": {
+                    what:
+                        "Data is the information used by a machine learning system to learn patterns and make predictions.",
+
+                    points: [
+                        "Data can contain features and target values.",
+                        "Training data is used to learn patterns.",
+                        "Testing data is used to evaluate performance.",
+                        "Good-quality data is important for useful models."
+                    ],
+
+                    example:
+`Age    Hours
+18       2
+20       4
+22       5`,
+
+                    explanation:
+                        "The values can be used as input data for a machine learning model.",
+
+                    question:
+                        "Why is data important in machine learning?",
+
+                    answer:
+                        "Models learn patterns from data."
+                },
+
+
+                "Regression": {
+                    what:
+                        "Regression is a supervised learning technique used to predict continuous numerical values.",
+
+                    points: [
+                        "Regression predicts numerical output.",
+                        "Linear regression is a common method.",
+                        "Input variables are called features.",
+                        "The predicted value is the target."
+                    ],
+
+                    example:
+`Hours Studied → Marks
+
+2 hours → 50
+4 hours → 70
+6 hours → 90`,
+
+                    explanation:
+                        "A regression model can learn the relationship between study hours and marks.",
+
+                    question:
+                        "What type of output does regression predict?",
+
+                    answer:
+                        "A continuous numerical value."
+                },
+
+
+                "Classification": {
+                    what:
+                        "Classification is a supervised learning technique used to assign data to categories or classes.",
+
+                    points: [
+                        "Classification predicts categories.",
+                        "The output is usually a class label.",
+                        "Binary classification has two classes.",
+                        "Multiclass classification has more than two classes."
+                    ],
+
+                    example:
+`Email
+  ↓
+Model
+  ↓
+Spam / Not Spam`,
+
+                    explanation:
+                        "The model classifies the email into one of the available categories.",
+
+                    question:
+                        "What does classification predict?",
+
+                    answer:
+                        "It predicts a class or category."
+                },
+
+
+                "Evaluation": {
+                    what:
+                        "Model evaluation measures how well a machine learning model performs on data.",
+
+                    points: [
+                        "Accuracy measures correct predictions.",
+                        "Precision measures correctness among positive predictions.",
+                        "Recall measures how many actual positives were found.",
+                        "Different tasks require different evaluation metrics."
+                    ],
+
+                    example:
+`Actual:    Yes Yes No No
+Predicted: Yes No  No Yes`,
+
+                    explanation:
+                        "Comparing actual and predicted values helps measure model performance.",
+
+                    question:
+                        "Why do we evaluate a machine learning model?",
+
+                    answer:
+                        "To measure how well the model performs."
+                }
+            }
+
+        };
+
+
+        /* =====================================
+           LOAD CURRENT CONCEPT
+        ===================================== */
+
+        function loadConcept() {
+
+            const data =
+                learningData[subject] &&
+                learningData[subject][concept];
+
+
+            /* If concept is not found */
+
+            if (!data) {
+
+                document.getElementById("subjectName").textContent =
+                    subject;
+
+                document.getElementById("conceptName").textContent =
+                    concept;
+
+                document.getElementById("conceptIntro").textContent =
+                    "Learning content is not available for this concept yet.";
+
+                document.getElementById("whatIsIt").textContent =
+                    "No learning content found.";
+
+                return;
+            }
+
+
+            /* Header */
+
+            document.getElementById("subjectName").textContent =
+                subject;
+
+            document.getElementById("conceptName").textContent =
+                concept;
+
+            document.getElementById("conceptIntro").textContent =
+                "Understand the concept with a simple explanation, example and practice question.";
+
+
+            /* What is it */
+
+            document.getElementById("whatIsIt").textContent =
+                data.what;
+
+
+            /* Key Points */
+
+            const pointsElement =
+                document.getElementById("keyPoints");
+
+            pointsElement.innerHTML = "";
+
+
+            data.points.forEach(function(point) {
+
+                const li =
+                    document.createElement("li");
+
+                li.textContent = point;
+
+                pointsElement.appendChild(li);
+
+            });
+
+
+            /* Example */
+
+            document.getElementById("exampleCode").textContent =
+                data.example;
+
+
+            /* Example Explanation */
+
+            document.getElementById("exampleExplanation").textContent =
+                data.explanation;
+
+
+            /* Practice */
+
+            document.getElementById("practiceQuestion").textContent =
+                data.question;
+
+
+            /* Answer */
+
+            document.getElementById("practiceAnswer").textContent =
+                data.answer;
+
+
+            /* Update Progress */
+
+            updateProgress();
+
+        }
+
+
+        /* =====================================
+           SHOW ANSWER
+        ===================================== */
+
+        function showAnswer() {
+
+            const answer =
+                document.getElementById("practiceAnswer");
+
+            const button =
+                document.getElementById("answerButton");
+
+
+            if (answer.style.display === "none") {
+
+                answer.style.display = "block";
+
+                button.textContent =
+                    "Hide Answer";
+
+            } else {
+
+                answer.style.display = "none";
+
+                button.textContent =
+                    "Show Answer";
+
+            }
+
+        }
+
+
+        /* =====================================
+           CHECK COMPLETION
+        ===================================== */
+
+        function isCompleted() {
+
+            return isConceptCompleted(subject, concept);
+
+        }
+
+
+        /* =====================================
+           UPDATE PROGRESS
+        ===================================== */
+
+        function updateProgress() {
+
+            const completed =
+                isCompleted();
+
+            const percent =
+                completed ? 100 : 0;
+
+
+            document.getElementById("progressPercent")
+                .textContent = percent + "%";
+
+
+            const circle =
+                document.getElementById("progressCircle");
+
+
+            const degree =
+                percent * 3.6;
+
+
+            circle.style.background =
+                `conic-gradient(
+                    #7f8cff ${degree}deg,
+                    rgba(255,255,255,0.08) ${degree}deg
+                )`;
+
+
+            const completeButton =
+                document.getElementById("completeButton");
+
+
+            if (completed) {
+
+                completeButton.textContent =
+                    "✓ Completed";
+
+                completeButton.disabled = true;
+
+                completeButton.style.opacity =
+                    "0.6";
+
+                completeButton.style.cursor =
+                    "default";
+
+            }
+
+        }
+
+
+        /* =====================================
+           MARK CONCEPT COMPLETED
+        ===================================== */
+
+        function markCompleted() {
+
+            
+
+            /* Save completion for current user */
+            markConceptCompleted(subject, concept);
+
+
+
+            /* Get concepts of current subject */
+
+            const concepts =
+                learningData[subject];
+
+
+            let completedCount = 0;
+
+
+           Object.keys(concepts).forEach(function(item) {
+
+                if (isConceptCompleted(subject, item)) {
+                    completedCount++;
+                }
+
+            });
+
+
+            /* All 4 concepts completed */
+
+            if (
+                completedCount ===
+                Object.keys(concepts).length
+            ) {
+
+                window.location.href =
+                    "completion.html?subject=" +
+                    encodeURIComponent(subject);
+
+            }
+
+            /* Some concepts remaining */
+
+            else {
+
+                window.location.href =
+                    "learning-path.html?subject=" +
+                    encodeURIComponent(subject);
+
+            }
+
+        }
+
+
+        /* =====================================
+           BACK TO CONCEPT DETAILS
+        ===================================== */
+
+        function backToDetails() {
+
+            window.location.href =
+                "concept-details.html?subject=" +
+                encodeURIComponent(subject) +
+                "&concept=" +
+                encodeURIComponent(concept);
+
+        }
+
+
+        function startTest() {
+            window.location.href =
+                "quiz.html?subject=" +
+                encodeURIComponent(subject)+
+                "&concept="+encodeURIComponent(concept);
+        }
+        /* =====================================
+           LOAD PAGE
+        ===================================== */
+
+        loadConcept();
+
+    </script>
+
+</body>
+</html>

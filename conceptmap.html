@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ConceptMap - Concept Map</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+    <div class="logo">
+        ◈ CONCEPT<span> MAP</span>
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="index.html">Home</a>
+
+        <a href="subjects.html">Explore</a>
+
+        <a href="learning-path.html">Learning Path</a>
+
+        <a href="progress.html">Progress</a>
+
+        <a href="about.html">About</a>
+
+    </div>
+
+
+    
+        <!-- NAVIGATION BUTTONS -->
+        <div class="nav-actions">
+
+            <a href="login.html"
+               class="login-btn">
+                Login
+            </a>
+
+            <a href="signup.html"
+               class="signup-btn">
+                Sign Up
+            </a>
+        </div>
+</nav>
+
+
+
+<!-- ================= PAGE ================= -->
+
+<section class="concept-page">
+
+
+    <!-- Heading -->
+
+    <div class="concept-heading">
+
+        <div class="tag">
+            ✦ VISUAL CONCEPT MAP
+        </div>
+
+
+        <h1 id="subjectTitle">
+            Concept Map
+        </h1>
+
+
+        <p>
+            Explore the connections between concepts
+            and discover what to learn next.
+        </p>
+
+    </div>
+
+
+
+    <!-- Back Button -->
+
+    <button class="back-button"
+            onclick="goBack()">
+
+        ← Back to Subjects
+
+    </button>
+
+
+
+    <!-- ================= MAP ================= -->
+
+    <div class="concept-map-area">
+
+
+        <!-- Connecting Lines -->
+
+        <div class="map-line line-top"></div>
+
+        <div class="map-line line-left"></div>
+
+        <div class="map-line line-right"></div>
+
+        <div class="map-line line-bottom"></div>
+
+
+
+        <!-- Center Node -->
+
+        <div class="main-node">
+
+            <span id="centerIcon">🧠</span>
+
+            <strong id="centerSubject">
+                SUBJECT
+            </strong>
+
+            <small>
+                CONCEPT MAP
+            </small>
+
+        </div>
+
+
+
+        <!-- Top Node -->
+
+        <div class="concept-node top-node"
+                id="concept1"
+                onclick="openConcept(this.innerText)">
+
+            Basics
+
+        </div>
+
+
+
+        <!-- Left Node -->
+
+        <div class="concept-node left-node"
+                id="concept2"
+                onclick="openConcept(this.innerText)">
+
+            Variables
+
+        </div>
+
+
+
+        <!-- Right Node -->
+
+        <div class="concept-node right-node"
+                id="concept3"
+                onclick="openConcept(this.innerText)">
+
+            Functions
+
+        </div>
+
+
+
+        <!-- Bottom Node -->
+
+        <div class="concept-node bottom-node"
+                id="concept4"
+                onclick="openConcept(this.innerText)">
+
+            OOP
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ================= INFO ================= -->
+
+    <div class="map-info">
+
+        <div>
+
+            <span class="info-number">
+                04
+            </span>
+
+            <span class="info-text">
+                Concepts
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <span class="info-number">
+                01
+            </span>
+
+            <span class="info-text">
+                Starting Point
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <span class="info-number">
+                →
+            </span>
+
+            <span class="info-text">
+                Follow Connections
+            </span>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<script src="script.js"></script>
+
+<script>
+
+    // Get selected subject from URL
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const subject =
+        params.get("subject") || "Python";
+
+
+    // Subject data
+
+    const subjectData = {
+
+        "Python": {
+            icon: "🐍",
+            concepts: [
+                "Variables",
+                "Functions",
+                "OOP",
+                "Recursion"
+            ]
+        },
+
+        "C++": {
+            icon: "⚙️",
+            concepts: [
+                "Basics",
+                "Arrays",
+                "Pointers",
+                "OOP"
+            ]
+        },
+
+        "Java": {
+            icon: "☕",
+            concepts: [
+                "Basics",
+                "Classes",
+                "Inheritance",
+                "Collections"
+            ]
+        },
+
+        "DBMS": {
+            icon: "🗄️",
+            concepts: [
+                "ER Model",
+                "SQL",
+                "Normalization",
+                "Transactions"
+            ]
+        },
+
+        "Web Technology": {
+            icon: "🌐",
+            concepts: [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "DOM"
+            ]
+        },
+
+        "Computer Networks": {
+            icon: "🌐",
+            concepts: [
+                "OSI Model",
+                "TCP/IP",
+                "IP Addressing",
+                "Routing"
+            ]
+        },
+
+        "Operating Systems": {
+            icon: "💻",
+            concepts: [
+                "Process",
+                "Threads",
+                "Scheduling",
+                "Memory"
+            ]
+        },
+
+        "Data Structures": {
+            icon: "🌳",
+            concepts: [
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ]
+        },
+
+        "Algorithms": {
+            icon: "🧩",
+            concepts: [
+                "Searching",
+                "Sorting",
+                "Recursion",
+                "Dynamic Programming"
+            ]
+        },
+
+        "Machine Learning": {
+            icon: "🤖",
+            concepts: [
+                "Data",
+                "Regression",
+                "Classification",
+                "Evaluation"
+            ]
+        }
+
+    };
+
+
+    // Get selected subject data
+
+    const data =
+        subjectData[subject] ||
+        subjectData["Python"];
+
+
+    // Update page
+
+    document.title =
+        "ConceptMap - " + subject;
+
+
+    document.getElementById("subjectTitle")
+        .innerText = subject;
+
+
+    document.getElementById("centerSubject")
+        .innerText = subject.toUpperCase();
+
+
+    document.getElementById("centerIcon")
+        .innerText = data.icon;
+
+
+    document.getElementById("concept1")
+        .innerText = data.concepts[0];
+
+
+    document.getElementById("concept2")
+        .innerText = data.concepts[1];
+
+
+    document.getElementById("concept3")
+        .innerText = data.concepts[2];
+
+
+    document.getElementById("concept4")
+        .innerText = data.concepts[3];
+    
+    function openConcept(concept) {
+
+      window.location.href = "concept-details.html?subject=" + encodeURIComponent(subject) + "&concept=" + encodeURIComponent(concept);
+
+    }
+    // Back button
+
+    function goBack() {
+
+        window.location.href = "subjects.html";
+
+    }
+
+</script>
+
+</body>
+
+</html>

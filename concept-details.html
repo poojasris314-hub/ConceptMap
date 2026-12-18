@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Concept Details | ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="details-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="details-container">
+
+        <button class="back-btn" onclick="backToConceptMap()">
+            ← Back to Concept Map
+        </button>
+
+
+        <!-- ================= HEADER ================= -->
+
+        <section class="details-hero">
+
+            <div class="details-subject" id="subjectName">
+                Python
+            </div>
+
+            <h1 id="conceptName">
+                Variables
+            </h1>
+
+            <p id="description">
+                Learn the basic idea of variables and how they are used.
+            </p>
+
+            <div class="details-meta">
+
+                <div class="meta-box">
+                    <span>Difficulty</span>
+                    <strong id="difficulty">Beginner</strong>
+                </div>
+
+                <div class="meta-box">
+                    <span>Learning Time</span>
+                    <strong id="learningTime">10 min</strong>
+                </div>
+
+                <div class="meta-box">
+                    <span>Prerequisite</span>
+                    <strong id="prerequisite">None</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WHAT IS IT ================= -->
+
+        <section class="detail-box">
+
+            <div class="section-label">
+                01
+            </div>
+
+            <div>
+                <h2>What is it?</h2>
+
+                <p id="whatIsIt">
+                    A variable is a name used to store or refer to a value
+                    in a program.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEARNING POINTS ================= -->
+
+        <section class="detail-box">
+
+            <div class="section-label">
+                02
+            </div>
+
+            <div class="full-width">
+
+                <h2>What You Will Learn</h2>
+
+                <ul id="learningPoints" class="points-list">
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RELATED ================= -->
+
+        <section class="detail-box">
+
+            <div class="section-label">
+                03
+            </div>
+
+            <div class="full-width">
+
+                <h2>Related Concepts</h2>
+
+                <div id="relatedConcepts" class="related-list">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACTION ================= -->
+
+        <section class="details-action">
+
+            <div>
+
+                <span class="action-tag">
+                    READY TO LEARN?
+                </span>
+
+                <h2>
+                    Start learning this concept.
+                </h2>
+
+                <p>
+                    Explore the concept step-by-step with examples
+                    and quick practice.
+                </p>
+
+            </div>
+
+            <button
+                class="primary-btn"
+                onclick="startConceptLearning()"
+            >
+                Start Learning →
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* =====================================
+           GET URL PARAMETERS
+        ===================================== */
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const subject =
+            params.get("subject") || "Python";
+
+        const concept =
+            params.get("concept") || "Variables";
+
+
+        /* =====================================
+           40 CONCEPT DETAILS
+           NO data.js
+        ===================================== */
+
+        const conceptDetails = {
+
+            /* ================= PYTHON ================= */
+
+            "Python": {
+
+                "Variables": {
+                    difficulty: "Beginner",
+                    time: "10 min",
+                    prerequisite: "None",
+                    description:
+                        "Variables are used to store and work with values in Python programs.",
+                    what:
+                        "A variable is a name that refers to a value during program execution.",
+                    points: [
+                        "Creating and assigning variables",
+                        "Variable naming rules",
+                        "Changing variable values",
+                        "Using variables in expressions"
+                    ],
+                    related: [
+                        "Data Types",
+                        "Operators"
+                    ]
+                },
+
+                "Functions": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Variables",
+                    description:
+                        "Functions are reusable blocks of code that perform a specific task.",
+                    what:
+                        "A function allows us to organize code into a reusable unit.",
+                    points: [
+                        "Defining functions",
+                        "Parameters and arguments",
+                        "Return values",
+                        "Calling functions"
+                    ],
+                    related: [
+                        "Variables",
+                        "Recursion"
+                    ]
+                },
+
+                "OOP": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Functions",
+                    description:
+                        "Object-Oriented Programming organizes programs using classes and objects.",
+                    what:
+                        "OOP models data and behavior together using objects and classes.",
+                    points: [
+                        "Classes and objects",
+                        "Encapsulation",
+                        "Inheritance",
+                        "Polymorphism"
+                    ],
+                    related: [
+                        "Classes",
+                        "Inheritance"
+                    ]
+                },
+
+                "Recursion": {
+                    difficulty: "Intermediate",
+                    time: "15 min",
+                    prerequisite: "Functions",
+                    description:
+                        "Recursion is a technique where a function calls itself to solve a problem.",
+                    what:
+                        "A recursive function repeatedly solves smaller versions of the same problem.",
+                    points: [
+                        "Base condition",
+                        "Recursive call",
+                        "Call stack",
+                        "Recursive problem solving"
+                    ],
+                    related: [
+                        "Functions",
+                        "Algorithms"
+                    ]
+                }
+            },
+
+
+            /* ================= C++ ================= */
+
+            "C++": {
+
+                "Basics": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "C++ basics introduce the syntax and fundamental programming concepts.",
+                    what:
+                        "C++ basics include variables, data types, operators, input and output.",
+                    points: [
+                        "Variables and data types",
+                        "Operators",
+                        "Input and output",
+                        "Conditional statements"
+                    ],
+                    related: [
+                        "Arrays",
+                        "OOP"
+                    ]
+                },
+
+                "Arrays": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Basics",
+                    description:
+                        "Arrays store multiple values of the same type in a continuous structure.",
+                    what:
+                        "An array is a collection of elements accessed using indexes.",
+                    points: [
+                        "Array declaration",
+                        "Indexing",
+                        "Traversing arrays",
+                        "Searching elements"
+                    ],
+                    related: [
+                        "Pointers",
+                        "Searching"
+                    ]
+                },
+
+                "Pointers": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Basics",
+                    description:
+                        "Pointers store memory addresses and allow indirect access to data.",
+                    what:
+                        "A pointer is a variable that stores the address of another variable.",
+                    points: [
+                        "Address operator",
+                        "Pointer declaration",
+                        "Dereferencing",
+                        "Pointers and arrays"
+                    ],
+                    related: [
+                        "Arrays",
+                        "Memory"
+                    ]
+                },
+
+                "OOP": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Basics",
+                    description:
+                        "C++ supports object-oriented programming using classes and objects.",
+                    what:
+                        "OOP allows programs to represent data and behavior through objects.",
+                    points: [
+                        "Classes and objects",
+                        "Encapsulation",
+                        "Inheritance",
+                        "Polymorphism"
+                    ],
+                    related: [
+                        "Pointers",
+                        "Inheritance"
+                    ]
+                }
+            },
+
+
+            /* ================= JAVA ================= */
+
+            "Java": {
+
+                "Basics": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "Java basics cover syntax, variables, data types and control statements.",
+                    what:
+                        "Java basics provide the foundation for writing Java programs.",
+                    points: [
+                        "Variables and data types",
+                        "Operators",
+                        "Conditional statements",
+                        "Loops"
+                    ],
+                    related: [
+                        "Classes",
+                        "Collections"
+                    ]
+                },
+
+                "Classes": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Basics",
+                    description:
+                        "Classes define the structure and behavior of objects in Java.",
+                    what:
+                        "A class is a blueprint from which objects can be created.",
+                    points: [
+                        "Class declaration",
+                        "Objects",
+                        "Methods",
+                        "Constructors"
+                    ],
+                    related: [
+                        "Inheritance",
+                        "Collections"
+                    ]
+                },
+
+                "Inheritance": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Classes",
+                    description:
+                        "Inheritance allows one class to acquire properties and methods of another class.",
+                    what:
+                        "Inheritance creates a relationship between parent and child classes.",
+                    points: [
+                        "Parent and child classes",
+                        "extends keyword",
+                        "Method overriding",
+                        "Reuse of code"
+                    ],
+                    related: [
+                        "Classes",
+                        "OOP"
+                    ]
+                },
+
+                "Collections": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Basics",
+                    description:
+                        "Java Collections provide ready-made structures for storing and managing groups of objects.",
+                    what:
+                        "The Collections Framework provides interfaces and classes such as List, Set and Map.",
+                    points: [
+                        "List",
+                        "Set",
+                        "Map",
+                        "Collection operations"
+                    ],
+                    related: [
+                        "Arrays",
+                        "Classes"
+                    ]
+                }
+            },
+
+
+            /* ================= DBMS ================= */
+
+            "DBMS": {
+
+                "ER Model": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "The ER Model represents entities, attributes and relationships in a database.",
+                    what:
+                        "An Entity-Relationship model visually represents the structure of database data.",
+                    points: [
+                        "Entities",
+                        "Attributes",
+                        "Relationships",
+                        "Cardinality"
+                    ],
+                    related: [
+                        "Normalization",
+                        "SQL"
+                    ]
+                },
+
+                "SQL": {
+                    difficulty: "Beginner",
+                    time: "20 min",
+                    prerequisite: "ER Model",
+                    description:
+                        "SQL is used to create, retrieve, update and manage data in relational databases.",
+                    what:
+                        "SQL provides commands for interacting with relational database systems.",
+                    points: [
+                        "SELECT",
+                        "INSERT",
+                        "UPDATE",
+                        "DELETE"
+                    ],
+                    related: [
+                        "ER Model",
+                        "Transactions"
+                    ]
+                },
+
+                "Normalization": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "ER Model",
+                    description:
+                        "Normalization organizes database tables to reduce redundancy and improve consistency.",
+                    what:
+                        "Normalization divides data logically into related tables.",
+                    points: [
+                        "Functional dependency",
+                        "1NF",
+                        "2NF",
+                        "3NF"
+                    ],
+                    related: [
+                        "ER Model",
+                        "SQL"
+                    ]
+                },
+
+                "Transactions": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "SQL",
+                    description:
+                        "Database transactions represent a sequence of operations treated as a single unit.",
+                    what:
+                        "A transaction follows properties that help maintain database consistency.",
+                    points: [
+                        "ACID properties",
+                        "COMMIT",
+                        "ROLLBACK",
+                        "Transaction states"
+                    ],
+                    related: [
+                        "SQL",
+                        "Normalization"
+                    ]
+                }
+            },
+
+
+            /* ================= WEB TECHNOLOGY ================= */
+
+            "Web Technology": {
+
+                "HTML": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "HTML provides the structure and content of a web page.",
+                    what:
+                        "HTML uses elements and tags to structure content displayed by browsers.",
+                    points: [
+                        "HTML elements",
+                        "Headings and paragraphs",
+                        "Links and images",
+                        "Forms"
+                    ],
+                    related: [
+                        "CSS",
+                        "DOM"
+                    ]
+                },
+
+                "CSS": {
+                    difficulty: "Beginner",
+                    time: "20 min",
+                    prerequisite: "HTML",
+                    description:
+                        "CSS controls the appearance and layout of web pages.",
+                    what:
+                        "CSS is used to style HTML elements and create responsive layouts.",
+                    points: [
+                        "Selectors",
+                        "Colors and fonts",
+                        "Box model",
+                        "Flexbox"
+                    ],
+                    related: [
+                        "HTML",
+                        "JavaScript"
+                    ]
+                },
+
+                "JavaScript": {
+                    difficulty: "Intermediate",
+                    time: "25 min",
+                    prerequisite: "HTML",
+                    description:
+                        "JavaScript adds logic and interactivity to web pages.",
+                    what:
+                        "JavaScript allows a web page to respond to user actions and manipulate content.",
+                    points: [
+                        "Variables",
+                        "Functions",
+                        "Events",
+                        "DOM manipulation"
+                    ],
+                    related: [
+                        "HTML",
+                        "DOM"
+                    ]
+                },
+
+                "DOM": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "JavaScript",
+                    description:
+                        "The DOM represents a web page as a tree of objects that JavaScript can manipulate.",
+                    what:
+                        "DOM allows JavaScript to access and modify HTML elements dynamically.",
+                    points: [
+                        "DOM tree",
+                        "Selecting elements",
+                        "Changing content",
+                        "Handling events"
+                    ],
+                    related: [
+                        "HTML",
+                        "JavaScript"
+                    ]
+                }
+            },
+
+
+            /* ================= COMPUTER NETWORKS ================= */
+
+            "Computer Networks": {
+
+                "OSI Model": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "The OSI Model divides network communication into seven conceptual layers.",
+                    what:
+                        "OSI provides a layered framework for understanding network communication.",
+                    points: [
+                        "Seven layers",
+                        "Layer responsibilities",
+                        "Data encapsulation",
+                        "Communication flow"
+                    ],
+                    related: [
+                        "TCP/IP",
+                        "Routing"
+                    ]
+                },
+
+                "TCP/IP": {
+                    difficulty: "Beginner",
+                    time: "20 min",
+                    prerequisite: "OSI Model",
+                    description:
+                        "TCP/IP is a protocol suite used for communication across computer networks.",
+                    what:
+                        "TCP/IP defines how data is addressed, transmitted and delivered across networks.",
+                    points: [
+                        "TCP",
+                        "IP",
+                        "Transport layer",
+                        "Internet layer"
+                    ],
+                    related: [
+                        "OSI Model",
+                        "IP Addressing"
+                    ]
+                },
+
+                "IP Addressing": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "TCP/IP",
+                    description:
+                        "IP addressing identifies devices and network interfaces in an IP network.",
+                    what:
+                        "An IP address identifies a destination or source on a network.",
+                    points: [
+                        "IPv4",
+                        "IPv6",
+                        "Network address",
+                        "Host address"
+                    ],
+                    related: [
+                        "TCP/IP",
+                        "Routing"
+                    ]
+                },
+
+                "Routing": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "IP Addressing",
+                    description:
+                        "Routing determines paths through which packets travel between networks.",
+                    what:
+                        "Routers use routing information to forward packets toward their destinations.",
+                    points: [
+                        "Routing tables",
+                        "Static routing",
+                        "Dynamic routing",
+                        "Packet forwarding"
+                    ],
+                    related: [
+                        "IP Addressing",
+                        "TCP/IP"
+                    ]
+                }
+            },
+
+
+            /* ================= OPERATING SYSTEMS ================= */
+
+            "Operating Systems": {
+
+                "Process": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "A process is a program that is currently being executed.",
+                    what:
+                        "A process contains the program code and execution-related information.",
+                    points: [
+                        "Process states",
+                        "Process creation",
+                        "Process termination",
+                        "Process control"
+                    ],
+                    related: [
+                        "Threads",
+                        "Scheduling"
+                    ]
+                },
+
+                "Threads": {
+                    difficulty: "Intermediate",
+                    time: "15 min",
+                    prerequisite: "Process",
+                    description:
+                        "Threads are lightweight units of execution within a process.",
+                    what:
+                        "Multiple threads can execute within the same process and share resources.",
+                    points: [
+                        "Thread creation",
+                        "Thread states",
+                        "Multithreading",
+                        "Shared resources"
+                    ],
+                    related: [
+                        "Process",
+                        "Scheduling"
+                    ]
+                },
+
+                "Scheduling": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Process",
+                    description:
+                        "CPU scheduling determines which process gets CPU time.",
+                    what:
+                        "Scheduling algorithms decide the order in which processes are executed.",
+                    points: [
+                        "FCFS",
+                        "SJF",
+                        "Round Robin",
+                        "Priority scheduling"
+                    ],
+                    related: [
+                        "Process",
+                        "Threads"
+                    ]
+                },
+
+                "Memory": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Process",
+                    description:
+                        "Memory management controls how memory is allocated and used by processes.",
+                    what:
+                        "An operating system manages memory so processes can execute efficiently.",
+                    points: [
+                        "Memory allocation",
+                        "Paging",
+                        "Virtual memory",
+                        "Page replacement"
+                    ],
+                    related: [
+                        "Process",
+                        "Scheduling"
+                    ]
+                }
+            },
+
+
+            /* ================= DATA STRUCTURES ================= */
+
+            "Data Structures": {
+
+                "Array": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "An array stores elements in a sequential indexed structure.",
+                    what:
+                        "Arrays provide indexed access to a collection of elements.",
+                    points: [
+                        "Array declaration",
+                        "Indexing",
+                        "Traversal",
+                        "Searching"
+                    ],
+                    related: [
+                        "Searching",
+                        "Sorting"
+                    ]
+                },
+
+                "Stack": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Array",
+                    description:
+                        "A stack is a linear data structure that follows the LIFO principle.",
+                    what:
+                        "The last element inserted into a stack is the first one removed.",
+                    points: [
+                        "Push",
+                        "Pop",
+                        "Peek",
+                        "LIFO principle"
+                    ],
+                    related: [
+                        "Queue",
+                        "Recursion"
+                    ]
+                },
+
+                "Queue": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Array",
+                    description:
+                        "A queue is a linear data structure that follows the FIFO principle.",
+                    what:
+                        "The first element inserted into a queue is the first one removed.",
+                    points: [
+                        "Enqueue",
+                        "Dequeue",
+                        "Front and rear",
+                        "FIFO principle"
+                    ],
+                    related: [
+                        "Stack",
+                        "Tree"
+                    ]
+                },
+
+                "Tree": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Array",
+                    description:
+                        "A tree is a hierarchical data structure made of nodes and edges.",
+                    what:
+                        "Trees represent hierarchical relationships between elements.",
+                    points: [
+                        "Root and nodes",
+                        "Parent and child",
+                        "Tree traversal",
+                        "Binary trees"
+                    ],
+                    related: [
+                        "Searching",
+                        "Sorting"
+                    ]
+                }
+            },
+
+
+            /* ================= ALGORITHMS ================= */
+
+            "Algorithms": {
+
+                "Searching": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "Array",
+                    description:
+                        "Searching algorithms find a required element in a collection.",
+                    what:
+                        "Searching determines whether a target value exists and where it is located.",
+                    points: [
+                        "Linear search",
+                        "Binary search",
+                        "Search conditions",
+                        "Time complexity"
+                    ],
+                    related: [
+                        "Sorting",
+                        "Array"
+                    ]
+                },
+
+                "Sorting": {
+                    difficulty: "Beginner",
+                    time: "20 min",
+                    prerequisite: "Array",
+                    description:
+                        "Sorting algorithms arrange elements in a particular order.",
+                    what:
+                        "Sorting organizes data into ascending, descending or another required order.",
+                    points: [
+                        "Bubble sort",
+                        "Selection sort",
+                        "Insertion sort",
+                        "Time complexity"
+                    ],
+                    related: [
+                        "Searching",
+                        "Array"
+                    ]
+                },
+
+                "Recursion": {
+                    difficulty: "Intermediate",
+                    time: "15 min",
+                    prerequisite: "Functions",
+                    description:
+                        "Recursion solves problems by repeatedly reducing them into smaller subproblems.",
+                    what:
+                        "A recursive algorithm calls itself until a base condition is reached.",
+                    points: [
+                        "Base case",
+                        "Recursive case",
+                        "Call stack",
+                        "Problem decomposition"
+                    ],
+                    related: [
+                        "Searching",
+                        "Dynamic Programming"
+                    ]
+                },
+
+                "Dynamic Programming": {
+                    difficulty: "Advanced",
+                    time: "25 min",
+                    prerequisite: "Recursion",
+                    description:
+                        "Dynamic Programming solves problems by storing results of overlapping subproblems.",
+                    what:
+                        "DP avoids repeated calculations by remembering previously solved subproblems.",
+                    points: [
+                        "Overlapping subproblems",
+                        "Optimal substructure",
+                        "Memoization",
+                        "Tabulation"
+                    ],
+                    related: [
+                        "Recursion",
+                        "Algorithms"
+                    ]
+                }
+            },
+
+
+            /* ================= MACHINE LEARNING ================= */
+
+            "Machine Learning": {
+
+                "Data": {
+                    difficulty: "Beginner",
+                    time: "15 min",
+                    prerequisite: "None",
+                    description:
+                        "Data is the foundation used to train and evaluate machine learning models.",
+                    what:
+                        "Machine learning algorithms learn patterns from datasets.",
+                    points: [
+                        "Features",
+                        "Labels",
+                        "Training data",
+                        "Testing data"
+                    ],
+                    related: [
+                        "Regression",
+                        "Classification"
+                    ]
+                },
+
+                "Regression": {
+                    difficulty: "Beginner",
+                    time: "20 min",
+                    prerequisite: "Data",
+                    description:
+                        "Regression predicts continuous numerical values from input data.",
+                    what:
+                        "Regression models learn relationships between input variables and numerical outputs.",
+                    points: [
+                        "Linear regression",
+                        "Features and target",
+                        "Prediction",
+                        "Model error"
+                    ],
+                    related: [
+                        "Data",
+                        "Evaluation"
+                    ]
+                },
+
+                "Classification": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Data",
+                    description:
+                        "Classification assigns data to predefined categories or classes.",
+                    what:
+                        "A classification model predicts which class an input belongs to.",
+                    points: [
+                        "Classes",
+                        "Training data",
+                        "Prediction",
+                        "Decision boundaries"
+                    ],
+                    related: [
+                        "Regression",
+                        "Evaluation"
+                    ]
+                },
+
+                "Evaluation": {
+                    difficulty: "Intermediate",
+                    time: "20 min",
+                    prerequisite: "Regression",
+                    description:
+                        "Model evaluation measures how well a machine learning model performs.",
+                    what:
+                        "Evaluation uses suitable metrics to understand model performance on data.",
+                    points: [
+                        "Accuracy",
+                        "Precision",
+                        "Recall",
+                        "F1-score"
+                    ],
+                    related: [
+                        "Regression",
+                        "Classification"
+                    ]
+                }
+            }
+        };
+
+
+        /* =====================================
+           GET CURRENT CONCEPT
+        ===================================== */
+
+        const currentSubject =
+            conceptDetails[subject];
+
+        const currentConcept =
+            currentSubject
+                ? currentSubject[concept]
+                : null;
+
+
+        /* =====================================
+           DISPLAY DETAILS
+        ===================================== */
+
+        if (currentConcept) {
+
+            document.getElementById("subjectName").textContent =
+                subject;
+
+            document.getElementById("conceptName").textContent =
+                concept;
+
+            document.getElementById("description").textContent =
+                currentConcept.description;
+
+            document.getElementById("difficulty").textContent =
+                currentConcept.difficulty;
+
+            document.getElementById("learningTime").textContent =
+                currentConcept.time;
+
+            document.getElementById("prerequisite").textContent =
+                currentConcept.prerequisite;
+
+            document.getElementById("whatIsIt").textContent =
+                currentConcept.what;
+
+
+            /* Learning Points */
+
+            const points =
+                document.getElementById("learningPoints");
+
+            points.innerHTML = "";
+
+            currentConcept.points.forEach(function(point) {
+
+                const li =
+                    document.createElement("li");
+
+                li.textContent = "✓ " + point;
+
+                points.appendChild(li);
+
+            });
+
+
+            /* Related Concepts */
+
+            const related =
+                document.getElementById("relatedConcepts");
+
+            related.innerHTML = "";
+
+            currentConcept.related.forEach(function(item) {
+
+                const span =
+                    document.createElement("span");
+
+                span.textContent = item;
+
+                related.appendChild(span);
+
+            });
+
+        } else {
+
+            document.getElementById("subjectName").textContent =
+                subject;
+
+            document.getElementById("conceptName").textContent =
+                concept;
+
+            document.getElementById("description").textContent =
+                "Concept details are currently unavailable.";
+
+            document.getElementById("whatIsIt").textContent =
+                "Please return to the concept map and select a valid concept.";
+
+        }
+
+
+        /* =====================================
+           START LEARNING
+        ===================================== */
+
+        function startConceptLearning() {
+
+            window.location.href =
+                "learn.html?subject=" +
+                encodeURIComponent(subject) +
+                "&concept=" +
+                encodeURIComponent(concept);
+
+        }
+
+
+        /* =====================================
+           BACK TO CONCEPT MAP
+        ===================================== */
+
+        function backToConceptMap() {
+
+            window.location.href =
+                "concept-map.html?subject=" +
+                encodeURIComponent(subject);
+
+        }
+
+    </script>
+
+</body>
+</html>

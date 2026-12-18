@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>concept map subject</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav> 
+        <div class="logo"> 
+            ◈ CONCEPT<span>MAP</span>
+        </div> 
+        <div class="links">
+            <a href="index.html">Home</a> 
+            <a href="subjects.html">Explore</a> 
+            <a href="#">Learning Path</a>
+            <a href="#">Progress</a>
+            <a href="#">About</a>
+        </div> 
+        <div class="nav-buttons"> 
+            <button class="login" onclick="login()">Log In</button> 
+            <button class="signup" onclick="signup()">Sign Up</button> 
+        </div>
+    </nav>
+    <section class="subjects-section"> 
+        <div class="subjects-heading"> 
+            <div class="tag"> ✦ EXPLORE KNOWLEDGE </div>
+             <h1> Choose Your <span>Subject.</span> </h1> 
+             <p> Select a subject and discover how its concepts connect with each other. </p>
+        </div>
+        <div class="subject-grid"> 
+            <div class="subject-card"> 
+                <div class="subject-icon"> 🐍 </div> 
+                <h2>Python</h2> 
+                <p> Learn programming concepts from basics to object-oriented programming. </p>
+                 <div class="concept-count"> 4 Concepts </div> 
+                 <button onclick="openSubject('Python')"> Explore → </button>
+            </div>
+                <div class="subject-card"> 
+                    <div class="subject-icon"> ⚙️ </div>
+                     <h2>C++</h2>
+                    <p> Understand C++ programming, arrays, pointers and OOP concepts. </p> 
+                    <div class="concept-count"> 4 Concepts </div>
+                    <button onclick="openSubject('C++')"> Explore → </button>
+                </div> 
+                <div class="subject-card"> 
+                    <div class="subject-icon"> ☕ </div> 
+                    <h2>Java</h2>
+                    <p> Explore Java basics, classes, inheritance and collections. </p> 
+                    <div class="concept-count"> 4 Concepts </div> 
+                    <button onclick="openSubject('Java')"> Explore → </button>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"> 🗄️ </div>
+                    <h2>DBMS</h2>
+                    <p> Learn databases, SQL, normalization and transactions. </p> 
+                    <div class="concept-count"> 4 Concepts </div>
+                    <button onclick="openSubject('DBMS')"> Explore → </button> 
+                </div>
+                <div class="subject-card"> 
+                    <div class="subject-icon"> 🌐 </div>
+                    <h2>Web Technology</h2> 
+                    <p> Learn HTML, CSS, JavaScript, DOM and APIs. </p>
+                    <div class="concept-count"> 5 Concepts </div> 
+                    <button onclick="openSubject('Web Technology')"> Explore → </button>
+                </div> 
+                <div class="subject-card">
+                    <div class="subject-icon"> 🌐 </div> 
+                    <h2>Computer Networks</h2>
+                    <p> Understand OSI, TCP/IP, IP addressing and routing. </p> 
+                    <div class="concept-count"> 4 Concepts </div> 
+                    <button onclick="openSubject('Computer Networks')"> Explore → </button>
+                </div>  
+                <div class="subject-card"> 
+                    <div class="subject-icon"> 💻 </div>
+                    <h2>Operating Systems</h2> 
+                    <p> Learn processes, threads, scheduling and memory management. </p>
+                     <div class="concept-count"> 4 Concepts </div> 
+                     <button onclick="openSubject('Operating Systems')"> Explore → </button>
+                </div> 
+                <div class="subject-card"> 
+                    <div class="subject-icon"> 🌳 </div> 
+                    <h2>Data Structures</h2>
+                    <p> Explore arrays, stacks, queues, trees and graphs. </p> 
+                    <div class="concept-count"> 5 Concepts </div>
+                    <button onclick="openSubject('Data Structures')"> Explore → </button> 
+                </div> 
+                <div class="subject-card"> 
+                    <div class="subject-icon"> 🧩 </div>
+                     <h2>Algorithms</h2>
+                      <p> Learn searching, sorting, recursion and dynamic programming. </p>
+                       <div class="concept-count"> 4 Concepts </div> 
+                       <button onclick="openSubject('Algorithms')"> Explore → </button>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon"> 🤖 </div>
+                    <h2>Machine Learning</h2>
+                    <p> Understand data, regression, classification and evaluation. </p> 
+                    <div class="concept-count"> 4 Concepts </div>
+                    <button onclick="openSubject('Machine Learning')"> Explore → </button> 
+                </div>
+            </div> 
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

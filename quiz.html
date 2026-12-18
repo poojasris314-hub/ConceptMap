@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConceptMap | Knowledge Test</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">◈ CONCEPT<span>MAP</span></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="quiz-container">
+        <div id="quizBox">
+            <span class="quiz-label">KNOWLEDGE CHECK</span>
+            <h1 id="quizTitle">Subject Test</h1>
+            <p class="quiz-info">Choose one answer for each question. There are 10 questions.</p>
+
+            <div class="quiz-progress"><div id="progressBar"></div></div>
+            <p id="questionNumber">Question 1 of 10</p>
+            <h2 id="questionText">Loading question...</h2>
+            <div id="optionsContainer"></div>
+
+            <div class="quiz-buttons">
+                <button type="button" class="quiz-btn secondary-btn" id="backButton" onclick="goBack()">← Back</button>
+                <button type="button" class="quiz-btn primary-btn" id="nextButton" onclick="nextQuestion()" disabled>Next Question →</button>
+            </div>
+        </div>
+
+        <div id="resultBox" hidden>
+            <span class="quiz-label">TEST COMPLETED</span>
+            <h1>Your Result</h1>
+            <div id="finalScore">0 / 10</div>
+            <p id="resultMessage"></p>
+            <section id="mistakeReview" aria-live="polite"></section>
+            <div class="result-actions">
+                <button type="button" class="quiz-btn primary-btn" onclick="retakeTest()">Retake Test</button>
+                <button type="button" class="quiz-btn secondary-btn" onclick="backToLearning()">Back to Learning</button>
+                <button type="button" class="quiz-btn secondary-btn" onclick="window.location.href='progress.html'">View Progress</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const subject = params.get("subject") || "Python";
+        const concept = params.get("concept") || "Variables";
+
+        // Each subject has its own set of 10 questions.
+        const questionBanks = {
+            "Python": [
+                { question: "Which symbol is used to assign a value to a variable in Python?", options: ["==", "=", "!=", "=>"], answer: 1 },
+                { question: "What is the output of print(2 ** 3)?", options: ["6", "8", "9", "5"], answer: 1 },
+                { question: "Which data type stores True or False?", options: ["int", "str", "bool", "list"], answer: 2 },
+                { question: "Which keyword is used to define a function?", options: ["function", "define", "fun", "def"], answer: 3 },
+                { question: "Which collection is ordered and changeable?", options: ["tuple", "list", "frozenset", "string"], answer: 1 },
+                { question: "Which loop is commonly used to iterate over a sequence?", options: ["for", "switch", "repeat-until", "foreach-do"], answer: 0 },
+                { question: "What does len('hello') return?", options: ["4", "5", "6", "hello"], answer: 1 },
+                { question: "Which symbol starts a single-line comment in Python?", options: ["//", "<!--", "#", "/*"], answer: 2 },
+                { question: "Which keyword creates a class in Python?", options: ["object", "class", "struct", "new"], answer: 1 },
+                { question: "What is the result of 10 // 3?", options: ["3", "3.33", "1", "4"], answer: 0 }
+            ],
+            "C++": [
+                { question: "Which function is the usual entry point of a C++ program?", options: ["start()", "main()", "run()", "init()"], answer: 1 },
+                { question: "Which header is commonly used for cout and cin?", options: ["<stdio.h>", "<string>", "<iostream>", "<math.h>"], answer: 2 },
+                { question: "Which operator inserts output into cout?", options: ["<<", ">>", "::", "->"], answer: 0 },
+                { question: "Which operator gets input from cin?", options: ["<<", ">>", "&&", "!="], answer: 1 },
+                { question: "Which keyword creates an object dynamically?", options: ["malloc", "create", "new", "object"], answer: 2 },
+                { question: "Which concept allows one class to acquire another class's features?", options: ["Encapsulation", "Inheritance", "Compilation", "Iteration"], answer: 1 },
+                { question: "Which symbol ends a normal C++ statement?", options: [":", ";", ".", ","], answer: 1 },
+                { question: "Which loop checks its condition before each iteration?", options: ["while", "do-while only", "switch", "case"], answer: 0 },
+                { question: "What is a pointer used to store?", options: ["Only a character", "A memory address", "A class name only", "A loop condition"], answer: 1 },
+                { question: "Which feature lets functions share a name but use different parameter lists?", options: ["Overloading", "Overriding only", "Casting", "Recursion"], answer: 0 }
+            ],
+            "Java": [
+                { question: "Which keyword is used to inherit a class in Java?", options: ["implements", "extends", "inherits", "superclass"], answer: 1 },
+                { question: "Which method is the standard entry point of a Java application?", options: ["start()", "run()", "main()", "init()"], answer: 2 },
+                { question: "Which collection does not allow duplicate elements?", options: ["List", "Set", "ArrayList", "Vector"], answer: 1 },
+                { question: "Which keyword creates an object?", options: ["class", "this", "new", "make"], answer: 2 },
+                { question: "Which block is used to handle an exception?", options: ["try-catch", "if-else", "for-next", "switch-case only"], answer: 0 },
+                { question: "Which type stores whole numbers such as 25?", options: ["boolean", "int", "char", "String"], answer: 1 },
+                { question: "Which interface is commonly used to define natural ordering?", options: ["Runnable", "Comparable", "Serializable", "AutoCloseable"], answer: 1 },
+                { question: "Which keyword prevents a class from being inherited?", options: ["static", "private", "final", "const"], answer: 2 },
+                { question: "Which collection stores key-value pairs?", options: ["Map", "Queue", "Set", "Iterator"], answer: 0 },
+                { question: "What does JVM stand for?", options: ["Java Variable Method", "Java Virtual Machine", "Joint Visual Module", "Java Verified Mode"], answer: 1 }
+            ],
+            "DBMS": [
+                { question: "What does DBMS stand for?", options: ["Data Backup Management Software", "Database Management System", "Digital Base Mapping Service", "Database Main Server"], answer: 1 },
+                { question: "Which key uniquely identifies each row in a table?", options: ["Foreign key", "Primary key", "Duplicate key", "Partial key"], answer: 1 },
+                { question: "Which SQL command retrieves data?", options: ["GET", "OPEN", "SELECT", "FETCH TABLE"], answer: 2 },
+                { question: "Which clause filters rows before grouping?", options: ["ORDER BY", "HAVING", "WHERE", "GROUP BY"], answer: 2 },
+                { question: "What is the main purpose of normalization?", options: ["Increase duplicate data", "Reduce redundancy", "Delete all keys", "Slow down queries"], answer: 1 },
+                { question: "A foreign key usually refers to which key in another table?", options: ["Primary key", "Candidate value only", "Sort key", "Temporary key"], answer: 0 },
+                { question: "Which SQL command changes existing rows?", options: ["ALTER", "UPDATE", "CREATE", "GRANT"], answer: 1 },
+                { question: "Which ACID property means a transaction is all-or-nothing?", options: ["Consistency", "Isolation", "Durability", "Atomicity"], answer: 3 },
+                { question: "Which join returns matching rows from both tables?", options: ["INNER JOIN", "CROSS JOIN", "FULL OUTER JOIN", "SELF JOIN only"], answer: 0 },
+                { question: "Which command removes a table definition and its data?", options: ["DELETE", "DROP", "UPDATE", "SELECT"], answer: 1 }
+            ],
+            "Web Technology": [
+                { question: "What does HTML mainly define?", options: ["Webpage structure", "Database indexes", "Network routing", "Operating system processes"], answer: 0 },
+                { question: "Which HTML tag creates a hyperlink?", options: ["<linkto>", "<a>", "<href>", "<url>"], answer: 1 },
+                { question: "Which CSS property changes text color?", options: ["font-style", "background", "color", "text-align"], answer: 2 },
+                { question: "Which CSS selector targets an element with id='header'?", options: [".header", "#header", "*header", "header()"], answer: 1 },
+                { question: "Which language adds interactivity to webpages?", options: ["SQL", "JavaScript", "XML only", "C"], answer: 1 },
+                { question: "Which JavaScript keyword declares a block-scoped variable that can be reassigned?", options: ["let", "const", "static", "define"], answer: 0 },
+                { question: "Which method selects an element by its ID?", options: ["getElementById()", "queryByName()", "selectId()", "findElement()"], answer: 0 },
+                { question: "What does CSS stand for?", options: ["Computer Style Syntax", "Cascading Style Sheets", "Creative System Software", "Colorful Sheet Structure"], answer: 1 },
+                { question: "Which HTML element is used to display an image?", options: ["<picture-src>", "<img>", "<imagefile>", "<media>"], answer: 1 },
+                { question: "What does DOM stand for?", options: ["Document Object Model", "Data Output Method", "Digital Ordinance Map", "Document Orientation Mode"], answer: 0 }
+            ],
+            "Computer Networks": [
+                { question: "How many layers are in the OSI model?", options: ["4", "5", "7", "8"], answer: 2 },
+                { question: "Which protocol is commonly used to load secure websites?", options: ["FTP", "HTTPS", "SMTP", "ARP"], answer: 1 },
+                { question: "What does IP stand for in IP address?", options: ["Internet Protocol", "Internal Program", "Interface Process", "Information Path"], answer: 0 },
+                { question: "Which device forwards packets between networks?", options: ["Hub", "Router", "Repeater", "Keyboard"], answer: 1 },
+                { question: "Which protocol reliably delivers an ordered byte stream?", options: ["UDP", "IP", "TCP", "ARP"], answer: 2 },
+                { question: "Which protocol translates a domain name into an IP address?", options: ["DNS", "DHCP", "SMTP", "SSH"], answer: 0 },
+                { question: "Which device mainly connects devices within a LAN and forwards frames using MAC addresses?", options: ["Switch", "Modem only", "Router only", "Firewall cable"], answer: 0 },
+                { question: "Which protocol automatically assigns IP configuration to devices?", options: ["HTTP", "DHCP", "IMAP", "SNMP"], answer: 1 },
+                { question: "Which address is used to identify a network interface at the data-link layer?", options: ["URL", "MAC address", "Port number", "File path"], answer: 1 },
+                { question: "Which transport protocol is connectionless?", options: ["TCP", "UDP", "TLS", "FTP"], answer: 1 }
+            ],
+            "Operating Systems": [
+                { question: "What is the main role of an operating system?", options: ["Manage hardware and software resources", "Design webpages only", "Create database tables only", "Translate domain names only"], answer: 0 },
+                { question: "A program that is currently executing is called a:", options: ["File", "Process", "Folder", "Compiler"], answer: 1 },
+                { question: "What is a thread?", options: ["A lightweight unit of execution", "A storage device", "A type of printer", "A network address"], answer: 0 },
+                { question: "Which scheduling algorithm uses a fixed time quantum?", options: ["FCFS", "Round Robin", "SJF only", "Priority inversion"], answer: 1 },
+                { question: "Which memory is usually volatile and used directly by running programs?", options: ["RAM", "ROM", "DVD", "Flash drive only"], answer: 0 },
+                { question: "What is deadlock?", options: ["A process finishes normally", "Processes wait indefinitely for resources held by one another", "The CPU becomes faster", "A file is renamed"], answer: 1 },
+                { question: "Which technique moves pages between RAM and secondary storage?", options: ["Paging", "Parsing", "Routing", "Spooling only"], answer: 0 },
+                { question: "Which is an example of an operating system?", options: ["Linux", "MySQL", "HTML", "HTTP"], answer: 0 },
+                { question: "What does multitasking allow?", options: ["Only one program can ever exist", "Multiple tasks to make progress over time", "No process scheduling", "Only offline printing"], answer: 1 },
+                { question: "Which state means a process is waiting for CPU allocation?", options: ["Running", "Ready", "Terminated", "Blocked only"], answer: 1 }
+            ],
+            "Data Structures": [
+                { question: "Which data structure follows Last In, First Out (LIFO)?", options: ["Queue", "Stack", "Tree", "Graph"], answer: 1 },
+                { question: "Which data structure follows First In, First Out (FIFO)?", options: ["Stack", "Queue", "Heap", "Recursion"], answer: 1 },
+                { question: "Which structure stores elements in adjacent indexed positions?", options: ["Array", "Graph", "Tree", "Linked list only"], answer: 0 },
+                { question: "In a singly linked list, each node usually stores data and a:", options: ["Pointer to the next node", "SQL query", "CPU instruction only", "Screen coordinate"], answer: 0 },
+                { question: "Which tree traversal visits Root, Left, Right?", options: ["Inorder", "Preorder", "Postorder", "Level order only"], answer: 1 },
+                { question: "Which data structure is commonly used to implement a priority queue efficiently?", options: ["Heap", "Plain string", "Stack frame", "Matrix only"], answer: 0 },
+                { question: "What is the top element operation in a stack commonly called?", options: ["peek", "enqueue", "dequeue", "rotate"], answer: 0 },
+                { question: "Which structure represents vertices connected by edges?", options: ["Array", "Graph", "Stack", "Hash only"], answer: 1 },
+                { question: "What is the average-case lookup time for a well-designed hash table?", options: ["O(1)", "O(n²)", "O(log n) always", "O(n!)"], answer: 0 },
+                { question: "Which operation adds an item to the end of a queue?", options: ["Push", "Enqueue", "Pop", "Peek"], answer: 1 }
+            ],
+            "Algorithms": [
+                { question: "Which search algorithm requires sorted data to work in its standard form?", options: ["Linear search", "Binary search", "Depth-first search", "Sequential scan"], answer: 1 },
+                { question: "What is the worst-case time complexity of linear search?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], answer: 2 },
+                { question: "Which sorting algorithm repeatedly swaps adjacent out-of-order elements?", options: ["Bubble sort", "Merge sort", "Counting sort", "Radix sort"], answer: 0 },
+                { question: "Which algorithm uses divide and conquer to sort by merging subarrays?", options: ["Selection sort", "Merge sort", "Linear search", "Breadth-first search"], answer: 1 },
+                { question: "What does Big-O notation describe?", options: ["Algorithm growth rate", "Program author", "Variable data type", "Screen size"], answer: 0 },
+                { question: "Which approach solves a problem by calling the same function on smaller instances?", options: ["Recursion", "Compilation", "Encryption", "Rendering"], answer: 0 },
+                { question: "Dynamic programming is especially useful when subproblems:", options: ["Never repeat", "Overlap and have reusable results", "Have no solution", "Contain only strings"], answer: 1 },
+                { question: "Which graph algorithm explores as far as possible along a branch before backtracking?", options: ["BFS", "DFS", "Binary search", "Bubble sort"], answer: 1 },
+                { question: "Which sorting algorithm has average-case O(n log n) time and is in-place in common implementations?", options: ["Quick sort", "Bubble sort", "Linear search", "Insertion of one item"], answer: 0 },
+                { question: "What is a base case in recursion?", options: ["The condition that stops further recursive calls", "A call that always repeats", "A sorting pass", "A data type"], answer: 0 }
+            ],
+            "Machine Learning": [
+                { question: "What is machine learning?", options: ["A way for systems to learn patterns from data", "A type of keyboard", "A database join", "A network cable"], answer: 0 },
+                { question: "Which learning type uses labeled examples?", options: ["Supervised learning", "Unsupervised learning", "Random storage", "Manual routing"], answer: 0 },
+                { question: "Which task predicts a continuous numeric value?", options: ["Classification", "Regression", "Clustering", "Tokenization only"], answer: 1 },
+                { question: "Which task assigns examples to categories?", options: ["Regression", "Classification", "Compression only", "Sorting files"], answer: 1 },
+                { question: "Why do we keep test data separate from training data?", options: ["To estimate performance on unseen data", "To make all labels identical", "To remove the model", "To avoid evaluating the model"], answer: 0 },
+                { question: "What is overfitting?", options: ["Model learns training data too specifically and generalizes poorly", "Model has no parameters", "Data has no rows", "A model always predicts the average"], answer: 0 },
+                { question: "Which metric is commonly used for classification accuracy?", options: ["Correct predictions divided by total predictions", "Number of features only", "Training time only", "Number of files"], answer: 0 },
+                { question: "What is a feature in a dataset?", options: ["An input variable used for prediction", "Always the final answer", "The model's name", "A missing program file"], answer: 0 },
+                { question: "Which method groups similar data points without predefined labels?", options: ["Clustering", "Regression", "Supervised classification", "Compilation"], answer: 0 },
+                { question: "What is a common purpose of scaling numerical features?", options: ["Put values on comparable ranges", "Delete all rows", "Change labels randomly", "Guarantee 100% accuracy"], answer: 0 }
+            ]
+        };
+
+        // Use the selected subject's question bank. Unknown subject names fall back to Python.
+        const questionBank = questionBanks[subject] || questionBanks["Python"];
+        let currentQuestion = 0;
+        let userAnswers = new Array(questionBank.length).fill(null);
+
+        document.getElementById("quizTitle").textContent = subject + " — " + concept + " Test";
+
+        function displayQuestion() {
+            const question = questionBank[currentQuestion];
+            document.getElementById("questionNumber").textContent =
+                "Question " + (currentQuestion + 1) + " of " + questionBank.length;
+            document.getElementById("questionText").textContent = question.question;
+            document.getElementById("progressBar").style.width =
+                ((currentQuestion + 1) / questionBank.length * 100) + "%";
+
+            const optionsContainer = document.getElementById("optionsContainer");
+            optionsContainer.innerHTML = "";
+
+            question.options.forEach(function(option, index) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "option";
+                button.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+                if (userAnswers[currentQuestion] === index) {
+                    button.classList.add("selected");
+                }
+
+                button.addEventListener("click", function() {
+                    userAnswers[currentQuestion] = index;
+                    displayQuestion();
+                });
+                optionsContainer.appendChild(button);
+            });
+
+            document.getElementById("backButton").disabled = currentQuestion === 0;
+            document.getElementById("nextButton").disabled = userAnswers[currentQuestion] === null;
+            document.getElementById("nextButton").textContent =
+                currentQuestion === questionBank.length - 1 ? "Submit Test ✓" : "Next Question →";
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === null) {
+                alert("Please select an answer first.");
+                return;
+            }
+            if (currentQuestion < questionBank.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function goBack() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function showResult() {
+            let score = 0;
+            questionBank.forEach(function(question, index) {
+                if (userAnswers[index] === question.answer) score++;
+            });
+
+            const total = questionBank.length;
+            const wrong = total - score;
+            const percentage = Math.round((score / total) * 100);
+
+            document.getElementById("quizBox").hidden = true;
+            document.getElementById("resultBox").hidden = false;
+            document.getElementById("finalScore").textContent = score + " / " + total;
+            document.getElementById("resultMessage").textContent =
+                "Correct Answers: " + score + " | Wrong Answers: " + wrong + " | Score: " + percentage + "%";
+
+            const reviewSection = document.getElementById("mistakeReview");
+            reviewSection.replaceChildren();
+
+            if (wrong === 0) {
+                const message = document.createElement("h2");
+                message.className = "perfect-result";
+                message.textContent = "Excellent! All answers are correct!";
+                reviewSection.appendChild(message);
+            } else {
+                const heading = document.createElement("h2");
+                heading.className = "mistake-heading";
+                heading.textContent = "Review Your Mistakes";
+                reviewSection.appendChild(heading);
+
+                const description = document.createElement("p");
+                description.className = "mistake-description";
+                description.textContent = "Only the questions you answered incorrectly are shown below.";
+                reviewSection.appendChild(description);
+
+                questionBank.forEach(function(question, index) {
+                    if (userAnswers[index] !== question.answer) {
+                        const card = document.createElement("div");
+                        card.className = "mistake-card";
+
+                        const title = document.createElement("h3");
+                        title.className = "mistake-title";
+                        title.textContent = "Question " + (index + 1);
+
+                        const questionText = document.createElement("p");
+                        questionText.textContent = question.question;
+
+                        const yourAnswer = document.createElement("p");
+                        yourAnswer.textContent = "Your Answer: " +
+                            (userAnswers[index] === null ? "Not answered" : question.options[userAnswers[index]]);
+
+                        const correctAnswer = document.createElement("p");
+                        correctAnswer.className = "correct-answer";
+                        correctAnswer.textContent = "Correct Answer: " + question.options[question.answer];
+
+                        card.appendChild(title);
+                        card.appendChild(questionText);
+                        card.appendChild(yourAnswer);
+                        card.appendChild(correctAnswer);
+                        reviewSection.appendChild(card);
+                    }
+                });
+            }
+
+            // Save the score only when the shared helper exists in script.js.
+            if (typeof saveQuizScore === "function") {
+                saveQuizScore(score, percentage);
+            }
+        }
+
+        function retakeTest() {
+            currentQuestion = 0;
+            userAnswers = new Array(questionBank.length).fill(null);
+            document.getElementById("resultBox").hidden = true;
+            document.getElementById("quizBox").hidden = false;
+            document.getElementById("mistakeReview").replaceChildren();
+            displayQuestion();
+        }
+
+        function backToLearning() {
+            window.location.href = "learn.html?subject=" +
+                encodeURIComponent(subject) + "&concept=" + encodeURIComponent(concept);
+        }
+
+        displayQuestion();
+    </script>
+</body>
+</html>

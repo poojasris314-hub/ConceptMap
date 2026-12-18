@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Path | ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="path-page">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="path-container">
+
+        <div class="path-header">
+
+            <span class="page-tag">
+                YOUR JOURNEY
+            </span>
+
+            <h1>Learning Path</h1>
+
+            <p>
+                Follow your concepts step-by-step.
+                Complete each concept and build your knowledge.
+            </p>
+
+        </div>
+
+
+        <!-- ================= SUBJECT SELECT ================= -->
+
+        <section class="path-control">
+
+            <label for="subjectSelect">
+                Select Subject
+            </label>
+
+            <select
+                id="subjectSelect"
+                onchange="changeSubject()"
+            >
+
+                <option value="Python">Python</option>
+                <option value="C++">C++</option>
+                <option value="Java">Java</option>
+                <option value="DBMS">DBMS</option>
+                <option value="Web Technology">
+                    Web Technology
+                </option>
+                <option value="Computer Networks">
+                    Computer Networks
+                </option>
+                <option value="Operating Systems">
+                    Operating Systems
+                </option>
+                <option value="Data Structures">
+                    Data Structures
+                </option>
+                <option value="Algorithms">
+                    Algorithms
+                </option>
+                <option value="Machine Learning">
+                    Machine Learning
+                </option>
+
+            </select>
+
+        </section>
+
+
+        <!-- ================= SUBJECT INFO ================= -->
+
+        <section class="path-info">
+
+            <div>
+
+                <span class="selected-label">
+                    CURRENT SUBJECT
+                </span>
+
+                <h2 id="currentSubject">
+                    Python
+                </h2>
+
+            </div>
+
+
+            <div class="subject-progress">
+
+                <div class="subject-progress-text">
+
+                    <span>
+                        Subject Progress
+                    </span>
+
+                    <strong id="subjectPercent">
+                        0%
+                    </strong>
+
+                </div>
+
+                <div class="subject-progress-bar">
+
+                    <div
+                        id="subjectProgressFill"
+                        class="subject-progress-fill"
+                    ></div>
+
+                </div>
+
+                <small id="completedText">
+                    0 of 4 concepts completed
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEGEND ================= -->
+
+        <div class="path-legend">
+
+            <div>
+                <span class="legend-dot completed-dot"></span>
+                Completed
+            </div>
+
+            <div>
+                <span class="legend-dot current-dot"></span>
+                Current
+            </div>
+
+            <div>
+                <span class="legend-dot upcoming-dot"></span>
+                Upcoming
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONCEPT PATH ================= -->
+
+        <section
+            id="conceptPath"
+            class="concept-path"
+        >
+        </section>
+
+
+        <!-- ================= BOTTOM ACTION ================= -->
+
+        <section class="path-bottom">
+
+            <button
+                class="secondary-path-btn"
+                onclick="goToSubjects()"
+            >
+                ← Explore Subjects
+            </button>
+
+            <button
+                class="primary-path-btn"
+                onclick="continueLearning()"
+            >
+                Continue Learning →
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="script.js"></script>
+    <script>
+
+        /* =====================================
+           GET SUBJECT FROM URL
+        ===================================== */
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        let selectedSubject =
+            params.get("subject") || "Python";
+
+
+        /* =====================================
+           40 CONCEPTS
+           NO data.js
+        ===================================== */
+
+        const subjectData = {
+
+            "Python": [
+                "Variables",
+                "Functions",
+                "OOP",
+                "Recursion"
+            ],
+
+            "C++": [
+                "Basics",
+                "Arrays",
+                "Pointers",
+                "OOP"
+            ],
+
+            "Java": [
+                "Basics",
+                "Classes",
+                "Inheritance",
+                "Collections"
+            ],
+
+            "DBMS": [
+                "ER Model",
+                "SQL",
+                "Normalization",
+                "Transactions"
+            ],
+
+            "Web Technology": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "DOM"
+            ],
+
+            "Computer Networks": [
+                "OSI Model",
+                "TCP/IP",
+                "IP Addressing",
+                "Routing"
+            ],
+
+            "Operating Systems": [
+                "Process",
+                "Threads",
+                "Scheduling",
+                "Memory"
+            ],
+
+            "Data Structures": [
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ],
+
+            "Algorithms": [
+                "Searching",
+                "Sorting",
+                "Recursion",
+                "Dynamic Programming"
+            ],
+
+            "Machine Learning": [
+                "Data",
+                "Regression",
+                "Classification",
+                "Evaluation"
+            ]
+
+        };
+
+
+        /* =====================================
+           SELECT SUBJECT IN DROPDOWN
+        ===================================== */
+
+        document.getElementById("subjectSelect").value =
+            selectedSubject;
+
+
+        /* =====================================
+           LOAD LEARNING PATH
+        ===================================== */
+
+        function loadPath() {
+
+            const concepts =
+                subjectData[selectedSubject] || [];
+
+            document.getElementById("currentSubject")
+                .textContent = selectedSubject;
+
+
+            const path =
+                document.getElementById("conceptPath");
+
+            path.innerHTML = "";
+
+
+            /* Find first incomplete concept */
+
+            let firstIncomplete = -1;
+
+            for (
+                let i = 0;
+                i < concepts.length;
+                i++
+            ) {
+
+                const completed =
+                    isConceptCompleted(
+                        selectedSubject,
+                        concepts[i]
+                    );
+                if (!completed) {
+
+                    firstIncomplete = i;
+                    break;
+
+                }
+
+            }
+
+
+            /* Create concept cards */
+
+            concepts.forEach(function(concept, index) {
+
+                const isCompleted =
+                    isConceptCompleted(
+                        selectedSubject,
+                        concept
+                    );
+
+                let status = "upcoming";
+                let statusText = "Upcoming";
+
+
+                if (isCompleted) {
+
+                    status = "completed";
+                    statusText = "Completed";
+
+                }
+                else if (index === firstIncomplete) {
+
+                    status = "current";
+                    statusText = "Current";
+
+                }
+
+
+                /* Card */
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "path-concept " + status;
+
+
+                /* Number */
+
+                const number =
+                    document.createElement("div");
+
+                number.className =
+                    "path-number";
+
+                number.textContent =
+                    index + 1;
+
+
+                /* Content */
+
+                const content =
+                    document.createElement("div");
+
+                content.className =
+                    "path-concept-content";
+
+
+                const title =
+                    document.createElement("h3");
+
+                title.textContent =
+                    concept;
+
+
+                const statusLabel =
+                    document.createElement("span");
+
+                statusLabel.className =
+                    "path-status";
+
+                statusLabel.textContent =
+                    statusText;
+
+
+                const description =
+                    document.createElement("p");
+
+
+                if (status === "completed") {
+
+                    description.textContent =
+                        "You have completed this concept.";
+
+                }
+                else if (status === "current") {
+
+                    description.textContent =
+                        "Continue with this concept next.";
+
+                }
+                else {
+
+                    description.textContent =
+                        "Complete the previous concept first.";
+
+                }
+
+
+                content.appendChild(statusLabel);
+                content.appendChild(title);
+                content.appendChild(description);
+
+
+                /* Open button */
+
+                const button =
+                    document.createElement("button");
+
+                button.className =
+                    "path-open-btn";
+
+
+                if (status === "completed") {
+
+                    button.textContent =
+                        "Review →";
+
+                }
+                else if (status === "current") {
+
+                    button.textContent =
+                        "Continue →";
+
+                }
+                else {
+
+                    button.textContent =
+                        "Preview →";
+
+                }
+
+
+                button.onclick =
+                    function() {
+
+                        openConcept(concept);
+
+                    };
+
+
+                card.appendChild(number);
+                card.appendChild(content);
+                card.appendChild(button);
+
+                path.appendChild(card);
+
+
+                /* Connector line */
+
+                if (index < concepts.length - 1) {
+
+                    const line =
+                        document.createElement("div");
+
+                    line.className =
+                        "path-line";
+
+                    path.appendChild(line);
+
+                }
+
+            });
+
+
+            updateSubjectProgress();
+
+        }
+
+
+        /* =====================================
+           UPDATE SUBJECT PROGRESS
+        ===================================== */
+
+        function updateSubjectProgress() {
+
+            const concepts =
+                subjectData[selectedSubject] || [];
+
+
+            let completed = 0;
+
+
+            concepts.forEach(function(concept) {
+
+                if (
+                    isConceptCompleted(
+                        selectedSubject,
+                        concept
+                    )
+                ) {
+
+                    completed++;
+
+                }
+
+            });
+
+
+            const percent =
+                Math.round(
+                    (completed / concepts.length) * 100
+                );
+
+
+            document.getElementById("subjectPercent")
+                .textContent = percent + "%";
+
+
+            document.getElementById("completedText")
+                .textContent =
+                    completed +
+                    " of " +
+                    concepts.length +
+                    " concepts completed";
+
+
+            document.getElementById("subjectProgressFill")
+                .style.width =
+                    percent + "%";
+
+        }
+
+
+        /* =====================================
+           OPEN CONCEPT
+        ===================================== */
+
+        function openConcept(concept) {
+
+            window.location.href =
+                "concept-details.html?subject=" +
+                encodeURIComponent(selectedSubject) +
+                "&concept=" +
+                encodeURIComponent(concept);
+
+        }
+
+
+        /* =====================================
+           CHANGE SUBJECT
+        ===================================== */
+
+        function changeSubject() {
+
+            selectedSubject =
+                document.getElementById("subjectSelect").value;
+
+
+            window.history.replaceState(
+                {},
+                "",
+                "learning-path.html?subject=" +
+                encodeURIComponent(selectedSubject)
+            );
+
+
+            loadPath();
+
+        }
+
+
+        /* =====================================
+           CONTINUE LEARNING
+        ===================================== */
+
+        function continueLearning() {
+
+            const concepts =
+                subjectData[selectedSubject] || [];
+
+
+            let nextConcept = null;
+
+
+            for (
+                let i = 0;
+                i < concepts.length;
+                i++
+            ) {
+
+                const completed =
+                   isConceptCompleted(
+                        selectedSubject,
+                        concepts[i]
+                    );
+
+
+                if (!completed) {
+
+                    nextConcept =
+                        concepts[i];
+
+                    break;
+
+                }
+
+            }
+
+
+            /* All completed */
+
+            if (!nextConcept) {
+
+                window.location.href =
+                    "completion.html?subject=" +
+                    encodeURIComponent(selectedSubject);
+
+                return;
+
+            }
+
+
+            openConcept(nextConcept);
+
+        }
+
+
+        /* =====================================
+           GO TO SUBJECTS
+        ===================================== */
+
+        function goToSubjects() {
+
+            window.location.href =
+                "subjects.html";
+
+        }
+
+
+        /* =====================================
+           INITIAL LOAD
+        ===================================== */
+
+        loadPath();
+
+    </script>
+
+</body>
+
+</html>

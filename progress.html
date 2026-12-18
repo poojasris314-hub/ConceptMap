@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress | ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="progress-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html" class="active">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- PROGRESS HEADER -->
+    <section class="progress-header">
+
+        <div class="page-tag">
+            ✦ YOUR LEARNING JOURNEY
+        </div>
+
+        <h1>
+            Track Your <span>Progress.</span>
+        </h1>
+
+        <p>
+            See what you have learned, what remains,
+            and continue building your knowledge.
+        </p>
+
+    </section>
+
+
+    <!-- OVERALL PROGRESS -->
+    <section class="overall-progress">
+
+        <div class="overall-card">
+
+            <div class="overall-circle">
+
+                <div class="circle-content">
+                    <strong id="overallPercent">0%</strong>
+                    <small>Completed</small>
+                </div>
+
+            </div>
+
+            <div class="overall-info">
+
+                <h2>Overall Learning Progress</h2>
+
+                <p>
+                    Your progress across all subjects and concepts.
+                </p>
+
+                <div class="overall-bar">
+                    <div id="overallBar"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <section class="progress-stats">
+
+        <div class="progress-stat">
+            <div class="stat-icon">◈</div>
+            <strong id="totalConcepts">40</strong>
+            <span>Total Concepts</span>
+        </div>
+
+        <div class="progress-stat">
+            <div class="stat-icon">✓</div>
+            <strong id="completedConcepts">0</strong>
+            <span>Completed</span>
+        </div>
+
+        <div class="progress-stat">
+            <div class="stat-icon">○</div>
+            <strong id="remainingConcepts">40</strong>
+            <span>Remaining</span>
+        </div>
+
+        <div class="progress-stat">
+            <div class="stat-icon">✦</div>
+            <strong>10</strong>
+            <span>Subjects</span>
+        </div>
+
+    </section>
+
+
+    <!-- SUBJECT PROGRESS -->
+    <section class="subject-progress-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <div class="page-tag">
+                    SUBJECT BREAKDOWN
+                </div>
+
+                <h2>
+                    Your Progress by Subject
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="subjectProgressGrid"
+            class="subject-progress-grid">
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM ACTION -->
+    <section class="progress-action">
+
+        <h2>Ready to Keep Learning?</h2>
+
+        <p>
+            Continue from where you stopped and explore more concepts.
+        </p>
+
+        <!-- DIRECT LINK -->
+        <a
+            href="learning-path.html"
+            class="primary-progress-btn">
+
+            Continue Learning →
+
+        </a>
+
+    </section>
+
+
+    <!-- GLOBAL SCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- PROGRESS PAGE SCRIPT -->
+    <script>
+
+        // =====================================
+        // SUBJECT DATA
+        // =====================================
+
+        const subjectData = {
+
+            "Python": [
+                "Variables",
+                "Functions",
+                "OOP",
+                "Recursion"
+            ],
+
+            "C++": [
+                "Basics",
+                "Arrays",
+                "Pointers",
+                "OOP"
+            ],
+
+            "Java": [
+                "Basics",
+                "Classes",
+                "Inheritance",
+                "Collections"
+            ],
+
+            "DBMS": [
+                "ER Model",
+                "SQL",
+                "Normalization",
+                "Transactions"
+            ],
+
+            "Web Technology": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "DOM"
+            ],
+
+            "Computer Networks": [
+                "OSI Model",
+                "TCP/IP",
+                "IP Addressing",
+                "Routing"
+            ],
+
+            "Operating Systems": [
+                "Process",
+                "Threads",
+                "Scheduling",
+                "Memory"
+            ],
+
+            "Data Structures": [
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ],
+
+            "Algorithms": [
+                "Searching",
+                "Sorting",
+                "Recursion",
+                "Dynamic Programming"
+            ],
+
+            "Machine Learning": [
+                "Data",
+                "Regression",
+                "Classification",
+                "Evaluation"
+            ]
+
+        };
+
+
+        // =====================================
+        // SUBJECT ICONS
+        // =====================================
+
+        const subjectIcons = {
+
+            "Python": "🐍",
+            "C++": "⚡",
+            "Java": "☕",
+            "DBMS": "🗄️",
+            "Web Technology": "🌐",
+            "Computer Networks": "🌐",
+            "Operating Systems": "💻",
+            "Data Structures": "🌳",
+            "Algorithms": "🧠",
+            "Machine Learning": "🤖"
+
+        };
+
+
+        // =====================================
+        // CHECK USER-SPECIFIC COMPLETION
+        // =====================================
+
+        function isCompleted(subject, concept) {
+
+            return isConceptCompleted(
+                subject,
+                concept
+            );
+
+        }
+
+
+        // =====================================
+        // GET COMPLETED CONCEPTS
+        // =====================================
+
+        function getSubjectCompleted(subject) {
+
+            let count = 0;
+
+            subjectData[subject].forEach(function(concept) {
+
+                if (isCompleted(subject, concept)) {
+
+                    count++;
+
+                }
+
+            });
+
+            return count;
+
+        }
+
+
+        // =====================================
+        // LOAD PROGRESS
+        // =====================================
+
+        function loadProgress() {
+
+            let totalConcepts = 0;
+            let completedConcepts = 0;
+
+            const subjects =
+                Object.keys(subjectData);
+
+
+            // Calculate total progress
+
+            subjects.forEach(function(subject) {
+
+                totalConcepts +=
+                    subjectData[subject].length;
+
+                completedConcepts +=
+                    getSubjectCompleted(subject);
+
+            });
+
+
+            // =====================================
+            // REMAINING
+            // =====================================
+
+            const remainingConcepts =
+                totalConcepts -
+                completedConcepts;
+
+
+            // =====================================
+            // OVERALL PERCENTAGE
+            // =====================================
+
+            const overallPercent =
+                Math.round(
+                    (completedConcepts / totalConcepts) * 100
+                );
+
+
+            // =====================================
+            // UPDATE STATS
+            // =====================================
+
+            document.getElementById("totalConcepts")
+                .textContent =
+                totalConcepts;
+
+            document.getElementById("completedConcepts")
+                .textContent =
+                completedConcepts;
+
+            document.getElementById("remainingConcepts")
+                .textContent =
+                remainingConcepts;
+
+            document.getElementById("overallPercent")
+                .textContent =
+                overallPercent + "%";
+
+
+            // =====================================
+            // UPDATE OVERALL BAR
+            // =====================================
+
+            document.getElementById("overallBar")
+                .style.width =
+                overallPercent + "%";
+
+
+            // =====================================
+            // UPDATE CIRCLE
+            // =====================================
+
+            const degree =
+                overallPercent * 3.6;
+
+            document.querySelector(
+                ".overall-circle"
+            ).style.background =
+                `conic-gradient(
+                    #7f8cff ${degree}deg,
+                    rgba(255,255,255,0.08) ${degree}deg
+                )`;
+
+
+            // =====================================
+            // CREATE SUBJECT CARDS
+            // =====================================
+
+            const grid =
+                document.getElementById(
+                    "subjectProgressGrid"
+                );
+
+            grid.innerHTML = "";
+
+
+            subjects.forEach(function(subject) {
+
+                const concepts =
+                    subjectData[subject];
+
+
+                const completed =
+                    getSubjectCompleted(subject);
+
+
+                const total =
+                    concepts.length;
+
+
+                const percent =
+                    Math.round(
+                        (completed / total) * 100
+                    );
+
+
+                // =====================================
+                // FIND NEXT CONCEPT
+                // =====================================
+
+                let nextConcept =
+                    concepts[0];
+
+
+                for (
+                    let i = 0;
+                    i < concepts.length;
+                    i++
+                ) {
+
+                    if (
+                        !isCompleted(
+                            subject,
+                            concepts[i]
+                        )
+                    ) {
+
+                        nextConcept =
+                            concepts[i];
+
+                        break;
+
+                    }
+
+                }
+
+
+                // =====================================
+                // CREATE CARD
+                // =====================================
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "subject-progress-card";
+
+
+                card.innerHTML = `
+
+                    <div class="subject-progress-top">
+
+                        <div class="subject-progress-icon">
+                            ${subjectIcons[subject]}
+                        </div>
+
+                        <div class="subject-progress-title">
+
+                            <h3>${subject}</h3>
+
+                            <span>
+                                ${completed} / ${total} concepts
+                            </span>
+
+                        </div>
+
+                        <div class="subject-percent">
+                            ${percent}%
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-progress-bar">
+
+                        <div
+                            style="width:${percent}%">
+                        </div>
+
+                    </div>
+
+
+                    <div class="subject-progress-bottom">
+
+                        <span>
+                            ${
+                                percent === 100
+                                ? "✓ Subject Completed"
+                                : "Next: " + nextConcept
+                            }
+                        </span>
+
+
+                        <button
+                            onclick="viewConcept(
+                                '${subject}',
+                                '${nextConcept}'
+                            )">
+
+                            ${
+                                percent === 100
+                                ? "Review →"
+                                : "Continue →"
+                            }
+
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+        }
+
+
+        // =====================================
+        // VIEW CONCEPT
+        // =====================================
+
+        function viewConcept(
+            subject,
+            concept
+        ) {
+
+            window.location.href =
+                "concept-details.html?subject=" +
+                encodeURIComponent(subject) +
+                "&concept=" +
+                encodeURIComponent(concept);
+
+        }
+
+
+        // =====================================
+        // START
+        // =====================================
+
+        loadProgress();
+
+    </script>
+
+</body>
+</html>

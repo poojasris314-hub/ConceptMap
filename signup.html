@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConceptMap - Sign Up</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+
+    </nav>
+
+
+    <!-- SIGNUP SECTION -->
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-icon">
+                ✨
+            </div>
+
+            <div class="auth-tag">
+                JOIN CONCEPTMAP
+            </div>
+
+            <h1>Create Your Account</h1>
+
+            <p class="auth-subtitle">
+                Start building your connected knowledge.
+            </p>
+
+
+            <form id="signupForm">
+
+                <!-- NAME -->
+                <div class="form-group">
+
+                    <label for="signupName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="signupEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="signupPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Minimum 6 characters"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MESSAGE -->
+                <div
+                    id="signupMessage"
+                    class="auth-message">
+                </div>
+
+
+                <!-- SIGNUP BUTTON -->
+                <button
+                    type="submit"
+                    class="auth-submit-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+            <p class="auth-switch">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+    <script>
+
+    const signupForm =
+        document.getElementById("signupForm");
+
+
+    signupForm.addEventListener(
+        "submit",
+        function (event) {
+
+            event.preventDefault();
+
+
+            const name =
+                document.getElementById("signupName")
+                .value
+                .trim();
+
+
+            const email =
+                document.getElementById("signupEmail")
+                .value
+                .trim()
+                .toLowerCase();
+
+
+            const password =
+                document.getElementById("signupPassword")
+                .value;
+
+
+            const confirmPassword =
+                document.getElementById("confirmPassword")
+                .value;
+
+
+            const message =
+                document.getElementById("signupMessage");
+
+
+            // =========================
+            // PASSWORD LENGTH
+            // =========================
+
+            if (password.length < 6) {
+
+                message.textContent =
+                    "Password must contain at least 6 characters.";
+
+                message.className =
+                    "auth-message error";
+
+                return;
+            }
+
+
+            // =========================
+            // PASSWORD MATCH
+            // =========================
+
+            if (password !== confirmPassword) {
+
+                message.textContent =
+                    "Passwords do not match.";
+
+                message.className =
+                    "auth-message error";
+
+                return;
+            }
+
+
+            // =========================
+            // GET ALL USERS
+            // =========================
+
+            const users =
+                getUsers();
+
+
+            // =========================
+            // CHECK DUPLICATE EMAIL
+            // =========================
+
+            const existingUser =
+                users.find(
+                    function (user) {
+
+                        return user.email === email;
+
+                    }
+                );
+
+
+            if (existingUser) {
+
+                message.textContent =
+                    "An account with this email already exists.";
+
+                message.className =
+                    "auth-message error";
+
+                return;
+            }
+
+
+            // =========================
+            // CREATE NEW USER
+            // =========================
+
+            const newUser = {
+
+                name: name,
+
+                email: email,
+
+                password: password,
+
+                progress: {}
+
+            };
+
+
+            // =========================
+            // ADD USER
+            // =========================
+
+            users.push(newUser);
+
+
+            // =========================
+            // SAVE USERS
+            // =========================
+
+            saveUsers(users);
+
+
+            // =========================
+            // SUCCESS MESSAGE
+            // =========================
+
+            message.textContent =
+                "Account created successfully!";
+
+            message.className =
+                "auth-message success";
+
+
+            // =========================
+            // GO TO LOGIN
+            // =========================
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "login.html";
+
+                },
+                1000
+            );
+
+        }
+    );
+
+</script>
+</body>
+</html>
+
+
+   
+

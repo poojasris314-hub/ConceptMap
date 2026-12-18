@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Completed | ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="completion-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- COMPLETION -->
+    <main class="completion-container">
+
+        <div class="completion-card">
+
+            <div class="completion-icon">
+                ✓
+            </div>
+
+            <div class="completion-tag">
+                ✦ LEARNING MILESTONE
+            </div>
+
+            <h1>
+                Subject <span>Completed!</span>
+            </h1>
+
+            <p class="completion-message">
+                Congratulations! You have successfully completed
+                all the concepts in
+                <strong id="subjectName">Python</strong>.
+            </p>
+
+
+            <!-- PROGRESS -->
+            <div class="completion-progress">
+
+                <div class="completion-progress-text">
+
+                    <span>
+                        Your Progress
+                    </span>
+
+                    <strong id="progressText">
+                        4 / 4
+                    </strong>
+
+                </div>
+
+                <div class="completion-bar">
+
+                    <div id="completionBar"></div>
+
+                </div>
+
+                <div class="completion-percent">
+                    100% Complete
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+            <div class="completion-message-box">
+
+                <div class="message-icon">
+                    ✦
+                </div>
+
+                <div>
+                    <h3>
+                        Great Work!
+                    </h3>
+
+                    <p>
+                        You have built a strong foundation in this
+                        subject. Keep exploring connected concepts
+                        and continue your learning journey.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="completion-actions">
+
+                <button
+                    class="completion-primary"
+                    onclick="continueToThankYou()">
+
+                    Continue →
+                </button>
+
+                <button
+                    class="completion-secondary"
+                    onclick="exploreAnotherSubject()">
+
+                    Explore Another Subject
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script>
+
+        // =====================================
+        // SUBJECT DATA
+        // =====================================
+
+        const subjectData = {
+
+            "Python": [
+                "Variables",
+                "Functions",
+                "OOP",
+                "Recursion"
+            ],
+
+            "C++": [
+                "Basics",
+                "Arrays",
+                "Pointers",
+                "OOP"
+            ],
+
+            "Java": [
+                "Basics",
+                "Classes",
+                "Inheritance",
+                "Collections"
+            ],
+
+            "DBMS": [
+                "ER Model",
+                "SQL",
+                "Normalization",
+                "Transactions"
+            ],
+
+            "Web Technology": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "DOM"
+            ],
+
+            "Computer Networks": [
+                "OSI Model",
+                "TCP/IP",
+                "IP Addressing",
+                "Routing"
+            ],
+
+            "Operating Systems": [
+                "Process",
+                "Threads",
+                "Scheduling",
+                "Memory"
+            ],
+
+            "Data Structures": [
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ],
+
+            "Algorithms": [
+                "Searching",
+                "Sorting",
+                "Recursion",
+                "Dynamic Programming"
+            ],
+
+            "Machine Learning": [
+                "Data",
+                "Regression",
+                "Classification",
+                "Evaluation"
+            ]
+
+        };
+
+
+        // =====================================
+        // GET SUBJECT FROM URL
+        // =====================================
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const subject =
+            params.get("subject") || "Python";
+
+
+        // =====================================
+        // CHECK COMPLETION
+        // =====================================
+
+        function isCompleted(concept) {
+
+            return isConceptCompleted(subject, concept);
+
+        }
+
+
+        // =====================================
+        // LOAD COMPLETION
+        // =====================================
+
+        function loadCompletion() {
+
+            const concepts =
+                subjectData[subject] ||
+                subjectData["Python"];
+
+
+            let completed = 0;
+
+
+            concepts.forEach(function(concept) {
+
+                if (isCompleted(concept)) {
+
+                    completed++;
+
+                }
+
+            });
+
+
+            // Subject name
+
+            document.getElementById("subjectName")
+                .textContent = subject;
+
+
+            // Progress text
+
+            document.getElementById("progressText")
+                .textContent =
+                completed + " / " + concepts.length;
+
+
+            // Progress bar
+
+            const percent =
+                Math.round(
+                    (completed / concepts.length) * 100
+                );
+
+
+            document.getElementById("completionBar")
+                .style.width = percent + "%";
+
+
+            // If somehow page is opened early
+
+            if (completed < concepts.length) {
+
+                document.querySelector(".completion-tag")
+                    .textContent =
+                    "✦ LEARNING PROGRESS";
+
+                document.querySelector(".completion-card h1")
+                    .innerHTML =
+                    "Keep <span>Learning!</span>";
+
+                document.querySelector(
+                    ".completion-message"
+                ).innerHTML =
+                    "You have completed " +
+                    completed +
+                    " out of " +
+                    concepts.length +
+                    " concepts in " +
+                    "<strong>" +
+                    subject +
+                    "</strong>.";
+
+                document.querySelector(
+                    ".completion-percent"
+                ).textContent =
+                    percent + "% Complete";
+
+                document.querySelector(
+                    ".completion-primary"
+                ).textContent =
+                    "Continue Learning →";
+
+                document.querySelector(
+                    ".completion-primary"
+                ).onclick =
+                    continueLearning;
+
+            }
+
+        }
+
+
+        // =====================================
+        // CONTINUE TO THANK YOU
+        // =====================================
+
+        function continueToThankYou() {
+
+            window.location.href =
+                "thank-you.html?subject=" +
+                encodeURIComponent(subject);
+
+        }
+
+
+        // =====================================
+        // CONTINUE LEARNING
+        // =====================================
+
+        function continueLearning() {
+
+            window.location.href =
+                "learning-path.html?subject=" +
+                encodeURIComponent(subject);
+
+        }
+
+
+        // =====================================
+        // EXPLORE ANOTHER SUBJECT
+        // =====================================
+
+        function exploreAnotherSubject() {
+
+            window.location.href =
+                "subjects.html";
+
+        }
+
+
+        // =====================================
+        // START
+        // =====================================
+
+        loadCompletion();
+
+    </script>
+
+</body>
+</html>

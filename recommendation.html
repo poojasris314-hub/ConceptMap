@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendations | ConceptMap</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="recommendation-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            ◈ CONCEPT<span>MAP</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="subjects.html">Explore</a>
+            <a href="learning-path.html">Learning Path</a>
+            <a href="progress.html">Progress</a>
+            <a href="about.html">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+    <section class="recommendation-header">
+
+        <div class="page-tag">
+            ✦ SMART RECOMMENDATIONS
+        </div>
+
+        <h1>
+            Keep <span>Learning.</span>
+        </h1>
+
+        <p>
+            Based on your learning progress, here are concepts
+            you can explore next.
+        </p>
+
+    </section>
+
+
+    <!-- MAIN RECOMMENDATION -->
+    <section class="main-recommendation">
+
+        <div class="recommendation-card">
+
+            <div class="recommendation-label">
+                ✦ RECOMMENDED FOR YOU
+            </div>
+
+            <div class="recommendation-icon" id="mainIcon">
+                🐍
+            </div>
+
+            <div class="recommendation-subject" id="mainSubject">
+                Python
+            </div>
+
+            <h2 id="mainConcept">
+                Variables
+            </h2>
+
+            <p id="mainDescription">
+                Start learning this concept and build your
+                understanding step by step.
+            </p>
+
+            <div class="recommendation-meta">
+
+                <span>◈ Beginner Friendly</span>
+                <span>◷ Quick Learning</span>
+
+            </div>
+
+            <button
+                class="recommendation-primary"
+                id="mainLearnButton"
+                onclick="openMainRecommendation()">
+
+                Learn This Concept →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- OTHER RECOMMENDATIONS -->
+    <section class="other-recommendations">
+
+        <div class="recommendation-section-title">
+
+            <div class="page-tag">
+                EXPLORE MORE
+            </div>
+
+            <h2>
+                Concepts From Other Subjects
+            </h2>
+
+            <p>
+                Discover another topic while continuing your
+                learning journey.
+            </p>
+
+        </div>
+
+
+        <div
+            id="recommendationGrid"
+            class="recommendation-grid">
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+    <section class="recommendation-actions">
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                🧭
+            </div>
+
+            <h3>Learning Path</h3>
+
+            <p>
+                Follow your concepts in the recommended order.
+            </p>
+
+            <button onclick="openLearningPath()">
+                View Learning Path →
+            </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                📊
+            </div>
+
+            <h3>Progress</h3>
+
+            <p>
+                Check your completed concepts and subject progress.
+            </p>
+
+            <button onclick="openProgress()">
+                View Progress →
+            </button>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <div class="action-icon">
+                🌐
+            </div>
+
+            <h3>Explore Subjects</h3>
+
+            <p>
+                Choose another subject and start learning.
+            </p>
+
+            <button onclick="openSubjects()">
+                Explore Subjects →
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+
+        // =====================================
+        // SUBJECT DATA
+        // =====================================
+
+        const subjectData = {
+
+            "Python": [
+                "Variables",
+                "Functions",
+                "OOP",
+                "Recursion"
+            ],
+
+            "C++": [
+                "Basics",
+                "Arrays",
+                "Pointers",
+                "OOP"
+            ],
+
+            "Java": [
+                "Basics",
+                "Classes",
+                "Inheritance",
+                "Collections"
+            ],
+
+            "DBMS": [
+                "ER Model",
+                "SQL",
+                "Normalization",
+                "Transactions"
+            ],
+
+            "Web Technology": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "DOM"
+            ],
+
+            "Computer Networks": [
+                "OSI Model",
+                "TCP/IP",
+                "IP Addressing",
+                "Routing"
+            ],
+
+            "Operating Systems": [
+                "Process",
+                "Threads",
+                "Scheduling",
+                "Memory"
+            ],
+
+            "Data Structures": [
+                "Array",
+                "Stack",
+                "Queue",
+                "Tree"
+            ],
+
+            "Algorithms": [
+                "Searching",
+                "Sorting",
+                "Recursion",
+                "Dynamic Programming"
+            ],
+
+            "Machine Learning": [
+                "Data",
+                "Regression",
+                "Classification",
+                "Evaluation"
+            ]
+
+        };
+
+
+        // =====================================
+        // ICONS
+        // =====================================
+
+        const subjectIcons = {
+
+            "Python": "🐍",
+            "C++": "⚡",
+            "Java": "☕",
+            "DBMS": "🗄️",
+            "Web Technology": "🌐",
+            "Computer Networks": "🌐",
+            "Operating Systems": "💻",
+            "Data Structures": "🌳",
+            "Algorithms": "🧠",
+            "Machine Learning": "🤖"
+
+        };
+
+
+        // =====================================
+        // DESCRIPTIONS
+        // =====================================
+
+        const conceptDescriptions = {
+
+            "Variables":
+                "Learn how variables store and manage data in Python.",
+
+            "Functions":
+                "Understand reusable blocks of code and how functions simplify programs.",
+
+            "OOP":
+                "Learn how objects and classes organize programs using object-oriented programming.",
+
+            "Recursion":
+                "Understand how a function can solve a problem by calling itself.",
+
+
+            "Basics":
+                "Learn the fundamental syntax, data types and structure of the language.",
+
+            "Arrays":
+                "Understand how multiple values can be stored and accessed using an array.",
+
+            "Pointers":
+                "Learn how pointers store memory addresses and work with data indirectly.",
+
+
+            "Classes":
+                "Understand how classes define objects and their properties and behavior.",
+
+            "Inheritance":
+                "Learn how one class can acquire properties and methods from another class.",
+
+            "Collections":
+                "Understand commonly used collection structures for storing and processing data.",
+
+
+            "ER Model":
+                "Learn how entities, attributes and relationships represent database systems.",
+
+            "SQL":
+                "Learn how SQL is used to create, retrieve, update and manage database data.",
+
+            "Normalization":
+                "Understand how database normalization reduces redundancy and improves organization.",
+
+            "Transactions":
+                "Learn how database transactions maintain consistency and reliability.",
+
+
+            "HTML":
+                "Learn how HTML creates the structure of web pages.",
+
+            "CSS":
+                "Understand how CSS controls the appearance and layout of web pages.",
+
+            "JavaScript":
+                "Learn how JavaScript adds logic and interactivity to websites.",
+
+            "DOM":
+                "Understand how JavaScript interacts with HTML elements through the DOM.",
+
+
+            "OSI Model":
+                "Learn the seven-layer model used to understand network communication.",
+
+            "TCP/IP":
+                "Understand the protocol suite used for communication across networks.",
+
+            "IP Addressing":
+                "Learn how devices are identified and addressed on a network.",
+
+            "Routing":
+                "Understand how data packets find paths between different networks.",
+
+
+            "Process":
+                "Learn what a process is and how operating systems manage running programs.",
+
+            "Threads":
+                "Understand lightweight execution units within a process.",
+
+            "Scheduling":
+                "Learn how operating systems decide which process should execute next.",
+
+            "Memory":
+                "Understand how operating systems manage and allocate memory.",
+
+
+            "Array":
+                "Learn the basic linear data structure used to store elements in order.",
+
+            "Stack":
+                "Understand the LIFO principle and operations such as push and pop.",
+
+            "Queue":
+                "Learn the FIFO principle and how queues manage elements.",
+
+            "Tree":
+                "Understand hierarchical data organization using tree structures.",
+
+
+            "Searching":
+                "Learn techniques for finding a particular element in a collection.",
+
+            "Sorting":
+                "Understand algorithms used to arrange data in a particular order.",
+
+            "Dynamic Programming":
+                "Learn how complex problems can be solved by storing results of smaller problems.",
+
+
+            "Data":
+                "Understand how data is collected and prepared for machine learning.",
+
+            "Regression":
+                "Learn how machine learning predicts continuous numerical values.",
+
+            "Classification":
+                "Understand how machine learning assigns data to categories.",
+
+            "Evaluation":
+                "Learn how model performance is measured using suitable evaluation metrics."
+
+        };
+
+
+        // =====================================
+        // URL SUBJECT
+        // =====================================
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const currentSubject =
+            params.get("subject") || "Python";
+
+
+        // =====================================
+        // CHECK COMPLETION
+        // =====================================
+
+        function isCompleted(subject, concept) {
+
+           return isConceptCompleted(subject, concept);
+
+        }
+
+
+        // =====================================
+        // FIND FIRST INCOMPLETE
+        // =====================================
+
+        function getNextConcept(subject) {
+
+            const concepts =
+                subjectData[subject];
+
+            for (let i = 0; i < concepts.length; i++) {
+
+                if (!isCompleted(subject, concepts[i])) {
+
+                    return concepts[i];
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        // =====================================
+        // MAIN RECOMMENDATION
+        // =====================================
+
+        let mainRecommendation =
+            getNextConcept(currentSubject);
+
+
+        function loadMainRecommendation() {
+
+            const subjectElement =
+                document.getElementById("mainSubject");
+
+            const conceptElement =
+                document.getElementById("mainConcept");
+
+            const descriptionElement =
+                document.getElementById("mainDescription");
+
+            const iconElement =
+                document.getElementById("mainIcon");
+
+            const button =
+                document.getElementById("mainLearnButton");
+
+
+            iconElement.textContent =
+                subjectIcons[currentSubject];
+
+            subjectElement.textContent =
+                currentSubject;
+
+
+            if (mainRecommendation) {
+
+                conceptElement.textContent =
+                    mainRecommendation;
+
+                descriptionElement.textContent =
+                    conceptDescriptions[
+                        mainRecommendation
+                    ];
+
+                button.textContent =
+                    "Learn This Concept →";
+
+                button.style.display = "inline-block";
+
+            } else {
+
+                conceptElement.textContent =
+                    "Subject Completed! 🎉";
+
+                descriptionElement.textContent =
+                    "You have completed all four concepts in " +
+                    currentSubject +
+                    ". Explore another subject to continue learning.";
+
+                button.textContent =
+                    "Explore Subjects →";
+
+                button.onclick =
+                    openSubjects;
+
+            }
+
+        }
+
+
+        // =====================================
+        // MAIN BUTTON
+        // =====================================
+
+        function openMainRecommendation() {
+
+            if (!mainRecommendation) {
+
+                openSubjects();
+
+                return;
+
+            }
+
+
+            window.location.href =
+                "concept-details.html?subject=" +
+                encodeURIComponent(currentSubject) +
+                "&concept=" +
+                encodeURIComponent(mainRecommendation);
+
+        }
+
+
+        // =====================================
+        // OTHER SUBJECT RECOMMENDATIONS
+        // =====================================
+
+        function loadOtherRecommendations() {
+
+            const grid =
+                document.getElementById(
+                    "recommendationGrid"
+                );
+
+            grid.innerHTML = "";
+
+
+            const subjects =
+                Object.keys(subjectData);
+
+
+            subjects.forEach(function(subject) {
+
+                if (subject === currentSubject) {
+                    return;
+                }
+
+
+                const nextConcept =
+                    getNextConcept(subject);
+
+
+                if (!nextConcept) {
+                    return;
+                }
+
+
+                const completedCount =
+                    subjectData[subject].filter(
+                        function(concept) {
+
+                            return isCompleted(
+                                subject,
+                                concept
+                            );
+
+                        }
+                    ).length;
+
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "recommendation-small-card";
+
+
+                card.innerHTML = `
+
+                    <div class="small-card-top">
+
+                        <div class="small-card-icon">
+                            ${subjectIcons[subject]}
+                        </div>
+
+                        <span>
+                            ${completedCount}/4 completed
+                        </span>
+
+                    </div>
+
+
+                    <div class="small-card-subject">
+                        ${subject}
+                    </div>
+
+
+                    <h3>
+                        ${nextConcept}
+                    </h3>
+
+
+                    <p>
+                        ${conceptDescriptions[nextConcept]}
+                    </p>
+
+
+                    <button
+                        onclick="openConcept(
+                            '${subject}',
+                            '${nextConcept}'
+                        )">
+
+                        Learn This Concept →
+
+                    </button>
+
+                `;
+
+
+                grid.appendChild(card);
+
+            });
+
+
+            // If every other subject is complete
+
+            if (grid.children.length === 0) {
+
+                grid.innerHTML = `
+
+                    <div class="no-recommendations">
+
+                        <div>🎉</div>
+
+                        <h3>
+                            All Subjects Completed!
+                        </h3>
+
+                        <p>
+                            You have completed all available
+                            concepts in ConceptMap.
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        // =====================================
+        // OPEN CONCEPT
+        // =====================================
+
+        function openConcept(subject, concept) {
+
+            window.location.href =
+                "concept-details.html?subject=" +
+                encodeURIComponent(subject) +
+                "&concept=" +
+                encodeURIComponent(concept);
+
+        }
+
+
+        // =====================================
+        // NAVIGATION
+        // =====================================
+
+        function openLearningPath() {
+
+            window.location.href =
+                "learning-path.html?subject=" +
+                encodeURIComponent(currentSubject);
+
+        }
+
+
+        function openProgress() {
+
+            window.location.href =
+                "progress.html";
+
+        }
+
+
+        function openSubjects() {
+
+            window.location.href =
+                "subjects.html";
+
+        }
+
+
+        // =====================================
+        // LOAD PAGE
+        // =====================================
+
+        loadMainRecommendation();
+
+        loadOtherRecommendations();
+
+    </script>
+
+</body>
+</html>
